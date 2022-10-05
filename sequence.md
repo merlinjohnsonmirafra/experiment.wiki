@@ -9,9 +9,9 @@ A sequence can be declared in the interface, clocking block and  module .
 
 **Syntax**   
 
-sequence <sequence_name>;  
-<expression>;  
-endsequence   
+     sequence <sequence_name>;  
+     <expression>;  
+     endsequence   
 
 1.The sequence with timing relationship  
 2.The sequence with a logical expression  
