@@ -145,7 +145,16 @@ Formal arguments are optional and can have default values.
     #20 r = 1;
     #20; $finish;
     end
-    endmodule  
+    endmodule    
+
+**Output**  
+
+![formal](https://user-images.githubusercontent.com/110484152/194312442-793a5d24-8e3f-424e-ac26-11ca01b9bce8.png)   
+
+Explanation  
+
+
+
 
 
 **Variable Delay in sequence**      
@@ -170,7 +179,12 @@ Formal arguments are optional and can have default values.
      endsequence
      a_1: assert property(@(posedge clk) a |-> delay_sequence(parameter_delay) |-> b)
      $info("assertion passed"); else $error("assertion failed");
-     endmodule
+     endmodule    
+  
+**Output**
+
+![variable](https://user-images.githubusercontent.com/110484152/194312232-865de4a0-a351-4d1b-a1b2-43bacffe476c.png)
+
 
 
 
