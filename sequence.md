@@ -107,9 +107,17 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
   
 **output**  
 
-![seq1](https://user-images.githubusercontent.com/110484152/194245495-d3b9270b-f38f-4d93-a1b3-6ac36c073f70.png)  
+![seq1](https://user-images.githubusercontent.com/110484152/194245495-d3b9270b-f38f-4d93-a1b3-6ac36c073f70.png)     
 
-**Explanation**  
+**Waveform**  
+
+![seq wavwform](https://user-images.githubusercontent.com/110484152/194350814-14a2837a-2fba-4ce5-bdfb-c8607e67dab6.png)
+
+
+**Explanation**    
+
+
+
 
 
 
@@ -149,9 +157,14 @@ Formal arguments are optional and can have default values.
 
 **Output**  
 
-![formal](https://user-images.githubusercontent.com/110484152/194312442-793a5d24-8e3f-424e-ac26-11ca01b9bce8.png)   
+![formal](https://user-images.githubusercontent.com/110484152/194312442-793a5d24-8e3f-424e-ac26-11ca01b9bce8.png)    
 
-Explanation  
+**Waveform**  
+
+![formal seq](https://user-images.githubusercontent.com/110484152/194351127-6d985b4a-cd0d-48bb-9b3b-1354d42de70a.png)
+
+
+**Explanation**
 
 
 
@@ -183,7 +196,17 @@ Explanation
   
 **Output**
 
-![variable](https://user-images.githubusercontent.com/110484152/194312232-865de4a0-a351-4d1b-a1b2-43bacffe476c.png)
+![variable](https://user-images.githubusercontent.com/110484152/194312232-865de4a0-a351-4d1b-a1b2-43bacffe476c.png)  
+
+**Waveform**  
+
+![variable waveform](https://user-images.githubusercontent.com/110484152/194351513-fcfc8459-6c03-4329-8db8-9b929c19c894.png)  
+
+
+**Explanation**  
+
+
+
 
 
 
