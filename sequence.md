@@ -117,8 +117,9 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
 
 **4.The sequence with Formal Argument**  
 
-  
-
+Sequences can have formal arguments in order to make sequences reusable. 
+Formal arguments are optional and can have default values.  
+ 
 
     module formal_argument;
     bit clk, q, r, en;
