@@ -47,9 +47,13 @@ Below sequence, seqB checks that on every positive edge of the clock, both signa
 
 **3.Multiple sequences**  
 
-  
+Multiple  sequences are evaluating and checking two or more sequences using operators,delay,clock etc...  
+Here, two sequences 'seqA' and 'seqB' are shown below:  
 
-  
+In seqA,  x ##5 y shows the timimg relationship between 'x' and 'y' having  five clock ticks.  
+In seqB,  x && y shows logical relationship between 'x' and 'y' having logical AND operator.  
+Inside property(prop), we use overlapped implication operator (|->)  to evaluate the two sequences.  
+
 
       sequence seqA;
       x ##5 y ;
@@ -63,10 +67,46 @@ Below sequence, seqB checks that on every positive edge of the clock, both signa
   
       property prop;
       @(posedge clk) seqA |-> seqB;
+      endproperty  
+      
+
+      module seq1;
+      bit clk, x, y;
+      always #2 clk = ~clk;
+      sequence seqA;
+      x ##5 y ;
+      endsequence
+      sequence seqB;
+      x && y;
+      endsequence
+      sequence seq(en);
+       (x | y) & en;
+      endsequence
+      property prop;
+      @(posedge clk) seqA |-> seqB;
       endproperty
+
+      time_a: assert property(prop) $info("assertion passed"); else $error("assertion failed");
+
+      initial begin
+      $dumpfile("dump.vcd");
+      $dumpvars;
+       x =  0;
+       y  = 0;
+       #4 x = 1;
+       y = 1;
+       #6 x = 0;
+       #6 y = 0;
+       #10 x = 1;
+       #20 y = 1;
+       #20; $finish;
+       end
+       endmodule
 
   
 
+  
+ 
  
 
 
