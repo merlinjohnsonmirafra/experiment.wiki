@@ -1,4 +1,4 @@
-# SVA Sequence and variable delay  
+# SVA(System Verilog Assertion) Sequence and variable delay  
 
 The  expressions expand over more  than one clock cycle is called a sequence. Sequences are build over SystemVerilog boolean expressions. If an expression checks properly, then the sequence is to be matched. The expressions evaluate over a period of time that may involve one or more clock cycles.  
 The simplest sequential behaviors are linear. A linear sequence is a finite list of SystemVerilog Boolean expressions in a linear order of increasing time. The sequence feature provides the capability to manipulate and build sequential behaviour.    
@@ -12,9 +12,76 @@ A property may involve checking of one or more sequential behaviors beginning at
      endsequence   
 
 1.The sequence with timing relationship  
-2.The sequence with a logical expression  
-3.The sequence with a formal argument  
-4.Multiple sequences  
+2.The sequence with a logical expression   
+3.Multiple sequences  
+4.The sequence with Formal Argument    
+
+**1.The Sequence with Timing Relationship**  
+
+In SVA, clock cycle delays are represented by x “##” sign. For example, ##5 means 5 clock cycles.  
+
+code snippet:  
+
+     sequence seqA;
+      x ##5 y ;
+     endsequence  
+
+      property prop;
+      @(posedge clk) seqA;
+      endproperty
+    
+  
+Below sequence checks for the signal “x” being high on a given positive edge of the clock. If the signal “x” is not high, then the sequence fails. If signal “x” is high on any given positive edge of the clock, the signal “y” should be high 5 clock cycles after that. If signal “y” is not asserted after 5 clock cycles, the assertion fails.  
+
+**2.The sequence with a logical expression**  
+
+Below sequence, seqB checks that on every positive edge of the clock, both signals “X” and  “Y” are high, then assertion will pass. If one of the signals are low, the assertion will fail.  
+
+     sequence seqB;
+     x && y;
+     endsequence  
+
+      property prop;
+      @(posedge clk) seqB;
+      endproperty  
+
+**3.Multiple sequences**  
+
+  
+
+  
+
+      sequence seqA;
+      x ##5 y ;
+      endsequence  
+
+ 
+      sequence seqB;
+       x && y;
+      endsequence  
+
+  
+      property prop;
+      @(posedge clk) seqA |-> seqB;
+      endproperty
+
+  
+
+ 
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+
+  
  
 
   
