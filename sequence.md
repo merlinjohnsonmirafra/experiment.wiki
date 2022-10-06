@@ -107,7 +107,51 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
   
 **output**  
 
-![seq1](https://user-images.githubusercontent.com/110484152/194245495-d3b9270b-f38f-4d93-a1b3-6ac36c073f70.png)
+![seq1](https://user-images.githubusercontent.com/110484152/194245495-d3b9270b-f38f-4d93-a1b3-6ac36c073f70.png)  
+
+**Explanation**  
+
+
+
+
+
+**4.The sequence with Formal Argument**  
+
+
+    module formal_argument;
+    bit clk, q, r, en;
+    always #2 clk = ~clk;
+    sequence seq(en);
+    (q | r) & en;
+    endsequence
+    property prop(en);
+    @(posedge clk) seq(en);
+    endproperty
+    logical_exp: assert property(prop(en)) $info("assertion passed"); else $error("assertion failed");
+    initial begin
+    // $dumpfile("dump.vcd");
+    // $dumpvars;
+    q = 0;
+    r = 0;
+    #4 q = 1;
+    #4 r = 1;
+    #6 q = 0;
+    #6 r = 0;
+    en = 1;
+    #10 q = 1;
+    #20 r = 1;
+    #20; $finish;
+    end
+    endmodule
+
+  
+
+  
+
+
+
+
+
   
  
 
