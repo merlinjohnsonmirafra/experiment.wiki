@@ -117,6 +117,8 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
 
 **4.The sequence with Formal Argument**  
 
+  
+
 
     module formal_argument;
     bit clk, q, r, en;
