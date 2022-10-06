@@ -54,6 +54,8 @@ In seqA,  x ##5 y shows the timimg relationship between 'x' and 'y' having  five
 In seqB,  x && y shows logical relationship between 'x' and 'y' having logical AND operator.  
 Inside property(prop), we use overlapped implication operator (|->)  to evaluate the two sequences.  
 
+  
+**program**
 
       sequence seqA;
       x ##5 y ;
@@ -101,7 +103,15 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
        #20 y = 1;
        #20; $finish;
        end
-       endmodule
+       endmodule  
+  
+**output**  
+
+![seq1](https://user-images.githubusercontent.com/110484152/194245495-d3b9270b-f38f-4d93-a1b3-6ac36c073f70.png)
+  
+ 
+
+
 
   
 
