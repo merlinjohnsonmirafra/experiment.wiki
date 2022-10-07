@@ -188,12 +188,14 @@ Formal arguments are optional and can have default values.
 ![formal seq](https://user-images.githubusercontent.com/110484152/194351127-6d985b4a-cd0d-48bb-9b3b-1354d42de70a.png)
 
 
-**Explanation**
+**Explanation**   
 
+The formal argument in SV Assertions example is shown above. In this program inside sequence we use ' (q | r ) & (en) ' it means that either q or r and en is also high then only the assertion should be passed. Inside property, we  define the clock and  call the seq(en). Using the conditions inside  the
+program, we should evaluate whether the assertions is passed or not.   
 
+The output shows that after 20ns only 'en' signal is high and and  also after 34ns 'q' is high. So when both these conditions meet, then assertion should get passed. Here at 50ns 'r' is also high. Either 'q' or 'r' is sufficient for meet the condition inside the program.  
 
-
-
+  
 #  Variable Delay in sequence  
 
 The variable delay in sequence means that  
