@@ -197,7 +197,7 @@ Formal arguments are optional and can have default values.
 
 
 
-## **Variable Delay in sequence**   
+#  Variable Delay in sequence
 
      
 
