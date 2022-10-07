@@ -9,7 +9,13 @@ A property may involve checking of one or more sequential behaviors beginning at
 
      sequence <sequence_name>;
      <expression>;  
-     endsequence   
+     endsequence     
+
+
+![image](https://user-images.githubusercontent.com/110484152/194544442-58543caa-3e33-4554-ab50-5e5820a1dad1.png)     
+
+                                                   Fig 1: SVA Sequence   
+
 
 1.The sequence with timing relationship  
 2.The sequence with a logical expression   
@@ -108,6 +114,8 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
 **output**  
 
 ![seq1](https://user-images.githubusercontent.com/110484152/194245495-d3b9270b-f38f-4d93-a1b3-6ac36c073f70.png)     
+
+   
 
 **Waveform**  
 
