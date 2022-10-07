@@ -200,7 +200,7 @@ Formal arguments are optional and can have default values.
 
 **Waveform**  
 
-![variable waveform](https://user-images.githubusercontent.com/110484152/194351513-fcfc8459-6c03-4329-8db8-9b929c19c894.png)  
+![image](https://user-images.githubusercontent.com/110484152/194513072-c15f0044-66af-42cb-bec4-f28a4c5315da.png)
 
 
 **Explanation**  
