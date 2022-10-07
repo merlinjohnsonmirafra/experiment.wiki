@@ -22,15 +22,21 @@ A property may involve checking of one or more sequential behaviors beginning at
 3.Multiple sequences  
 4.The sequence with Formal Argument    
 
-**1.The Sequence with Timing Relationship**  
+## **1.The Sequence with Timing Relationship**  
 
 In SVA, clock cycle delays are represented by x “##” sign. For example, ##5 means 5 clock cycles.  
 
-code snippet:  
+Syntax:     
 
-     sequence seqA;
+      sequence seq_name;
+      variable_1  ##<delay_value>  variable_2 ;
+      endsequence  
+
+code snippet:     
+
+      sequence seqA;
       x ##5 y ;
-     endsequence  
+      endsequence  
 
       property prop;
       @(posedge clk) seqA;
@@ -39,29 +45,34 @@ code snippet:
   
 Below sequence checks for the signal “x” being high on a given positive edge of the clock. If the signal “x” is not high, then the sequence fails. If signal “x” is high on any given positive edge of the clock, the signal “y” should be high 5 clock cycles after that. If signal “y” is not asserted after 5 clock cycles, the assertion fails.  
 
-**2.The sequence with a logical expression**  
+## **2.The sequence with a logical expression**    
 
-Below sequence, seqB checks that on every positive edge of the clock, both signals “X” and  “Y” are high, then assertion will pass. If one of the signals are low, the assertion will fail.  
+Syntax:  
 
-     sequence seqB;
-     x && y;
-     endsequence  
+      sequence seq_name;
+      variable_1 <logical_operator> variable_2;
+      endsequence  
+
+code Snippet:  
+
+      sequence seqB;
+      x && y;
+      endsequence  
 
       property prop;
       @(posedge clk) seqB;
-      endproperty  
+      endproperty    
 
-**3.Multiple sequences**  
+
+The above sequence, seqB checks that on every positive edge of the clock, both signals “X” and  “Y” are high, then assertion will pass. If one of the signals are low, the assertion will fail.  
+
+
+## **3.Multiple sequences**  
 
 Multiple  sequences are evaluating and checking two or more sequences using operators,delay,clock etc...  
 Here, two sequences 'seqA' and 'seqB' are shown below:  
 
-In seqA,  x ##5 y shows the timimg relationship between 'x' and 'y' having  five clock ticks.  
-In seqB,  x && y shows logical relationship between 'x' and 'y' having logical AND operator.  
-Inside property(prop), we use overlapped implication operator (|->)  to evaluate the two sequences.  
-
-  
-**program**
+code snippet:  
 
       sequence seqA;
       x ##5 y ;
@@ -69,13 +80,17 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
 
  
       sequence seqB;
-       x && y;
+      x && y;
       endsequence  
 
   
       property prop;
       @(posedge clk) seqA |-> seqB;
-      endproperty  
+      endproperty   
+
+In seqA,  x ##5 y shows the timimg relationship between 'x' and 'y' having  five clock ticks.  
+In seqB,  x && y shows logical relationship between 'x' and 'y' having logical AND operator.  
+Inside property(prop), we use overlapped implication operator (|->)  to evaluate the two sequences.   
       
 
       module seq1;
@@ -131,7 +146,7 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
 
 
 
-**4.The sequence with Formal Argument**  
+## **4.The sequence with Formal Argument**  
 
 Sequences can have formal arguments in order to make sequences reusable. 
 Formal arguments are optional and can have default values.  
@@ -140,13 +155,17 @@ Formal arguments are optional and can have default values.
     module formal_argument;
     bit clk, q, r, en;
     always #2 clk = ~clk;
-    sequence seq(en);
+   
+     sequence seq(en);
     (q | r) & en;
     endsequence
+   
     property prop(en);
     @(posedge clk) seq(en);
     endproperty
+    
     logical_exp: assert property(prop(en)) $info("assertion passed"); else $error("assertion failed");
+    
     initial begin
     // $dumpfile("dump.vcd");
     // $dumpvars;
@@ -186,6 +205,7 @@ Formal arguments are optional and can have default values.
      bit clk,a,b;
      int parameter_delay;
      always #5 clk = ~clk;
+    
      initial begin
      parameter_delay = 2;
      a=1; b = 0;
@@ -196,12 +216,15 @@ Formal arguments are optional and can have default values.
      #15;
      $finish;
      end
+     
      sequence delay_sequence(variable_delay);
      int delay;
      (1,delay=variable_delay) ##0 first_match((1,delay=delay-1) [*0:$] ##0 delay <=0);
      endsequence
+     
      a_1: assert property(@(posedge clk) a |-> delay_sequence(parameter_delay) |-> b)
      $info("assertion passed"); else $error("assertion failed");
+     
      endmodule    
   
 **Output**
