@@ -198,7 +198,25 @@ The output shows that after 20ns only 'en' signal is high and and  also after 34
   
 #  Variable Delay in sequence  
 
-The variable delay in sequence means that  
+There are two types of delay in SV assertions.   
+* static delay  
+* Variable delay  
+
+* static delay    
+
+The static delay means that using ' ## ' operator  inside the the sequence. It is same as the sequence with  timing relationship.    
+
+**Syntax**:  
+
+variable_1  ##<value> variable_2;  
+
+Example:  
+
+a ##5 b;    
+
+* Variable delay  
+
+The variable delay
      
 
      module variable;
