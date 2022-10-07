@@ -16,7 +16,6 @@ A property may involve checking of one or more sequential behaviors beginning at
 
                                                    Fig 1: SVA Sequence   
 
-
 1.The sequence with timing relationship  
 2.The sequence with a logical expression   
 3.Multiple sequences  
@@ -63,13 +62,11 @@ code Snippet:
       @(posedge clk) seqB;
       endproperty    
 
-
 The above sequence, seqB checks that on every positive edge of the clock, both signals “X” and  “Y” are high, then assertion will pass. If one of the signals are low, the assertion will fail.  
-
 
 ## **3.Multiple sequences**  
 
-Multiple  sequences are evaluating and checking two or more sequences using operators,delay,clock etc...  
+Multiple  sequences are evaluating and checking two or more sequences using operators, delay, clock etc...  
 Here, two sequences 'seqA' and 'seqB' are shown below:  
 
 code snippet:  
@@ -90,22 +87,27 @@ code snippet:
 
 In seqA,  x ##5 y shows the timimg relationship between 'x' and 'y' having  five clock ticks.  
 In seqB,  x && y shows logical relationship between 'x' and 'y' having logical AND operator.  
-Inside property(prop), we use overlapped implication operator (|->)  to evaluate the two sequences.   
-      
+Inside property(prop), we use overlapped implication operator (|->)  to evaluate the two sequences.  
+   
+**Program**
 
       module seq1;
       bit clk, x, y;
       always #2 clk = ~clk;
+     
       sequence seqA;
       x ##5 y ;
       endsequence
+     
       sequence seqB;
       x && y;
       endsequence
+     
       sequence seq(en);
        (x | y) & en;
       endsequence
-      property prop;
+ 
+     property prop;
       @(posedge clk) seqA |-> seqB;
       endproperty
 
@@ -141,11 +143,6 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
 
 
 
-
-
-
-
-
 ## **4.The sequence with Formal Argument**  
 
 Sequences can have formal arguments in order to make sequences reusable. 
@@ -156,7 +153,7 @@ Formal arguments are optional and can have default values.
     bit clk, q, r, en;
     always #2 clk = ~clk;
    
-     sequence seq(en);
+    sequence seq(en);
     (q | r) & en;
     endsequence
    
@@ -197,8 +194,9 @@ Formal arguments are optional and can have default values.
 
 
 
-#  Variable Delay in sequence
+#  Variable Delay in sequence  
 
+The variable delay in sequence means that  
      
 
      module variable;
