@@ -177,7 +177,7 @@ Formal arguments are optional and can have default values.
      int parameter_delay;
      always #5 clk = ~clk;
      initial begin
-     parameter_delay = 4;
+     parameter_delay = 2;
      a=1; b = 0;
      #20 a=0; b = 1;
      #10 a=1;
@@ -196,7 +196,7 @@ Formal arguments are optional and can have default values.
   
 **Output**
 
-![variable](https://user-images.githubusercontent.com/110484152/194312232-865de4a0-a351-4d1b-a1b2-43bacffe476c.png)  
+![variable1](https://user-images.githubusercontent.com/110484152/194517207-5efc6488-6fac-4875-9662-034517e5fd57.png)  
 
 **Waveform**  
 
