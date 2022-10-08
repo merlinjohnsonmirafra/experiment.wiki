@@ -251,13 +251,19 @@ The sequence delay_sequence has a variable parameter_delay which is passed from 
 
 * To avoid unexpected behaviours because of multiple matches or cause an assertion to never succeed because all threads of antecedent must be tested for property to succeed. The 'first_match' operator matches only the first of possibly multiple matches for an evaluation attempt and causes all the subsequent matches to be discarded.
      
-**Output**
+**Output**    
 
-![variable1](https://user-images.githubusercontent.com/110484152/194517207-5efc6488-6fac-4875-9662-034517e5fd57.png)  
+
+![variable1](https://user-images.githubusercontent.com/110484152/194517207-5efc6488-6fac-4875-9662-034517e5fd57.png)    
 
 **Waveform**  
+parameter delay -2 
 
-![image](https://user-images.githubusercontent.com/110484152/194513072-c15f0044-66af-42cb-bec4-f28a4c5315da.png)
+![image](https://user-images.githubusercontent.com/110484152/194513072-c15f0044-66af-42cb-bec4-f28a4c5315da.png)  
+
+parameter  delay - 4
+![variable waveform (1)](https://user-images.githubusercontent.com/110484152/194691792-fd011e60-60a0-42af-a2b3-068bfceaa111.png)
+
 
 **Explanation**  
 
