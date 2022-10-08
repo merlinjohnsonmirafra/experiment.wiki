@@ -102,12 +102,8 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
       sequence seqB;
       x && y;
       endsequence
-     
-      sequence seq(en);
-       (x | y) & en;
-      endsequence
  
-     property prop;
+      property prop;
       @(posedge clk) seqA |-> seqB;
       endproperty
 
@@ -133,13 +129,18 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
 ![seq1](https://user-images.githubusercontent.com/110484152/194245495-d3b9270b-f38f-4d93-a1b3-6ac36c073f70.png)     
 
    
-
 **Waveform**  
 
 ![seq wavwform](https://user-images.githubusercontent.com/110484152/194350814-14a2837a-2fba-4ce5-bdfb-c8607e67dab6.png)
 
 
 **Explanation**    
+
+In seqA, if x is high, then after 5 clock ticks , the y will be evaluated and it should be high.  
+In seqB, if x  and y are both high ,then the seqB is evaluated .
+Inside the property 'seqA |-> seqB ' which  indicates if seqA is true, the seqB will be evaluated at the same cycle using overlapped implication operator .If it is true, the assertion will be passed otherwise it fails.  
+
+The output shows that at 30ns  
 
 
 
