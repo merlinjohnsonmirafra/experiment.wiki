@@ -1,14 +1,13 @@
 # SVA(System Verilog Assertion) Sequence and variable delay  
 
-The  expressions expand over more  than one clock cycle is called a sequence. Sequences are build over SystemVerilog boolean expressions. If an expression checks properly, then the sequence is to be matched. The expressions evaluate over a period of time that may involve one or more clock cycles.  
-The simplest sequential behaviors are linear. A linear sequence is a finite list of SystemVerilog Boolean expressions in a linear order of increasing time. The sequence feature provides the capability to manipulate and build sequential behaviour.    
-****
-A property may involve checking of one or more sequential behaviors beginning at various times. An attempted evaluation of a sequence is a search for a match of the sequence beginning at a particular clock tick. To determine whether such a match exists, appropriate Boolean expressions are evaluated beginning at the particular clock tick and continuing at each successive clock tick until either a match is found or it is deduced that no match can exist.
+The  expressions expand over more  than one clock cycle is called a sequence. Sequences are build over SystemVerilog boolean expressions. If an expression checks properly, then the sequence is to be matched. The expressions evaluate over a period of time that may involve one or more clock cycles.    
+
+A property may involve checking of one or more sequential behaviours beginning at various times. An attempted evaluation of a sequence is a search for a match of the sequence beginning at a particular clock tick. To determine whether such a match exists, appropriate Boolean expressions are evaluated beginning at the particular clock tick and continuing at each successive clock tick until either a match is found or it is deduced that no match can exist.
 
 **Syntax**   
 
      sequence <sequence_name>;
-     <expression>;  
+     <test expression>;  
      endsequence     
 
 
@@ -42,7 +41,7 @@ code snippet:
       endproperty
     
   
-Below sequence checks for the signal “x” being high on a given positive edge of the clock. If the signal “x” is not high, then the sequence fails. If signal “x” is high on any given positive edge of the clock, the signal “y” should be high 5 clock cycles after that. If signal “y” is not asserted after 5 clock cycles, the assertion fails.  
+Below sequence checks for the signal “x” being high on a given positive edge of the clock. If signal “x” is high on any given positive edge of the clock and  signal “y” should be high after 5 clock cycles . The assertion passed , otherwise assertion fails.  
 
 ## **2.The sequence with a logical expression**    
 
@@ -122,7 +121,12 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
        #20 y = 1;
        #20; $finish;
        end
-       endmodule  
+       endmodule    
+
+
+In seqA, if x is high, then after 5 clock ticks , the y will be evaluated and it should be high.  
+In seqB, if x  and y are both high ,then the seqB is evaluated .
+Inside the property 'seqA |-> seqB ' which  indicates if seqA is true, the seqB will be evaluated at the same cycle using overlapped implication operator .If it is true, the assertion will be passed otherwise it fails.  
   
 **output**  
 
@@ -136,13 +140,8 @@ Inside property(prop), we use overlapped implication operator (|->)  to evaluate
 
 **Explanation**    
 
-In seqA, if x is high, then after 5 clock ticks , the y will be evaluated and it should be high.  
-In seqB, if x  and y are both high ,then the seqB is evaluated .
-Inside the property 'seqA |-> seqB ' which  indicates if seqA is true, the seqB will be evaluated at the same cycle using overlapped implication operator .If it is true, the assertion will be passed otherwise it fails.  
-
 In concurrent assertions, the assertions  are evaluated  only at the clock posedge. And effect of input conditions only reflect at the next posedge.
 The output shows that  in seqA,  x=1 at 30ns and after 5 clock cycles, y=1 at 50ns.In seqB,  both x and y are high after 50ns. The  assertions will be passed after 50ns to 62ns.  
-
 
 
 ## **4.The sequence with Formal Argument**  
@@ -200,7 +199,7 @@ The output shows that after 20ns only 'en' signal is high and and  also after 34
   
 #  Variable Delay in sequence    
 
-* static delay    
+* **static delay**    
 
 The static delay means that using ' ## ' operator  inside the the sequence. It is same as the sequence with  timing relationship.    
 
@@ -212,7 +211,7 @@ Example:
 
 a ##5 b;    
 
-* Variable delay  
+* **Variable delay** 
 
 The variable delay works as loops. It is the main advantage over static delay. 
       
