@@ -140,7 +140,8 @@ In seqA, if x is high, then after 5 clock ticks , the y will be evaluated and it
 In seqB, if x  and y are both high ,then the seqB is evaluated .
 Inside the property 'seqA |-> seqB ' which  indicates if seqA is true, the seqB will be evaluated at the same cycle using overlapped implication operator .If it is true, the assertion will be passed otherwise it fails.  
 
-The output shows that at 30ns  
+In concurrent assertions, the assertions  are evaluated  only at the clock posedge. And effect of input conditions only reflect at the next posedge.
+The output shows that  in seqA,  x=1 at 30ns and after 5 clock cycles, y=1 at 50ns.In seqB,  both x and y are high after 50ns. The  assertions will be passed after 50ns to 62ns.  
 
 
 
