@@ -38,8 +38,10 @@ code snippet:
 
       property prop;
       @(posedge clk) seqA;
-      endproperty
-    
+      endproperty  
+
+     time_a1:assert property(prop)  $info("assertion passed");  else $error("assertion failed");
+
   
 Below sequence checks for the signal “x” being high on a given positive edge of the clock. If signal “x” is high on any given positive edge of the clock and  signal “y” should be high after 5 clock cycles . The assertion passed , otherwise assertion fails.  
 
@@ -59,7 +61,10 @@ code Snippet:
 
       property prop;
       @(posedge clk) seqB;
-      endproperty    
+      endproperty  
+  
+      time_a1:assert property(prop)  $info("assertion passed");  else $error("assertion failed");
+    
 
 The above sequence, seqB checks that on every positive edge of the clock, both signals “X” and  “Y” are high, then assertion will pass. If one of the signals are low, the assertion will fail.  
 
@@ -109,8 +114,11 @@ The  figure below  shows that the output of sequence in assertions.
 **Explanation**    
 
 In concurrent assertions, the assertions  are evaluated  only at the clock posedge. And effect of input conditions only reflect at the next posedge.
-The output shows that  in seqA,  x=1 at 30ns and after 5 clock cycles, y=1 at 50ns.In seqB,  both x and y are high after 50ns. The  assertions will be passed after 50ns to 62ns.  
+The output shows that  in seqA,  x=1 at 30ns and after 5 clock cycles, y=1 at 50ns.In seqB,  both x and y are high after 50ns. The  assertions will be passed after 50ns to 62ns.    
 
+Github code link:  
+
+Github output link:
 
 ## **4.The sequence with Formal Argument**  
 
@@ -150,9 +158,12 @@ Code Snippet:
 The formal argument in SV Assertions example is shown above. In this program inside sequence we use ' (q | r ) & (en) ' it means that either q or r and en is also high then only the assertion should be passed. Inside property, we  define the clock and  call the seq(en). Using the conditions inside  the
 program, we should evaluate whether the assertions is passed or not.   
 
-The output shows that after 20ns only 'en' signal is high and and  also after 34ns 'q' is high. So when both these conditions meet, then assertion should get passed. Here at 50ns 'r' is also high. Either 'q' or 'r' is sufficient for meet the condition inside the program.  
+The output shows that after 20ns only 'en' signal is high and and  also after 34ns 'q' is high. So when both these conditions meet, then assertion should get passed. Here at 50ns 'r' is also high. Either 'q' or 'r' is sufficient for meet the condition inside the program.    
 
-  
+Github code link:  
+
+Github output link:  
+
 #  Variable Delay in sequence    
 
 * **static delay**    
@@ -206,6 +217,11 @@ parameter delay -2
 **Explanation**  
 
 The output shows that, inside  the program we assign parameter delay as '2'.  First we take a = 1 at  5ns,after 2 clock cycles at 15ns  b is  not high. So the assertion is failed. Between 15ns to 25ns, a and b are high and assertion is passed. Between 25ns to 35ns,the effect of input a is low, so it is not evaluated. In addition to, between 35ns to 55ns the assertion is passed.
+
+Github code link:  
+
+Github output link:  
+
 
 ----
 
