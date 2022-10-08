@@ -198,11 +198,7 @@ program, we should evaluate whether the assertions is passed or not.
 The output shows that after 20ns only 'en' signal is high and and  also after 34ns 'q' is high. So when both these conditions meet, then assertion should get passed. Here at 50ns 'r' is also high. Either 'q' or 'r' is sufficient for meet the condition inside the program.  
 
   
-#  Variable Delay in sequence  
-
-There are two types of delay in SV assertions.   
-* static delay  
-* Variable delay  
+#  Variable Delay in sequence    
 
 * static delay    
 
@@ -218,8 +214,8 @@ a ##5 b;
 
 * Variable delay  
 
-The variable delay
-     
+The variable delay works as loops. It is the main advantage over static delay. 
+      
 
      module variable;
      bit clk,a,b;
@@ -235,8 +231,8 @@ The variable delay
      #10 a=1; b = 0;
      #15;
      $finish;
-     end
-     
+     end 
+   
      sequence delay_sequence(variable_delay);
      int delay;
      (1,delay=variable_delay) ##0 first_match((1,delay=delay-1) [*0:$] ##0 delay <=0);
@@ -245,8 +241,17 @@ The variable delay
      a_1: assert property(@(posedge clk) a |-> delay_sequence(parameter_delay) |-> b)
      $info("assertion passed"); else $error("assertion failed");
      
-     endmodule    
-  
+     endmodule  
+
+Explanation  
+
+* The  above program shows the example of variable delay in assertions. Inside  the program we assign parameter delay as '2'. This parameter_delay is copied to variable_delay, the variable value will be decremented on each clk cycle and checks for the value of ‘delay’ equals to ‘0’ .
+The sequence delay_sequence has a variable parameter_delay which is passed from the property. That is actually assigned to variable_delay, which is in turn assigned to the local variable delay.  
+
+* '*0' is called an empty match. For example a[*0:$] |-> b means a [*0] or a [*1] or a [*2] .. a [$]  
+
+* To avoid unexpected behaviours because of multiple matches or cause an assertion to never succeed because all threads of antecedent must be tested for property to succeed. The 'first_match' operator matches only the first of possibly multiple matches for an evaluation attempt and causes all the subsequent matches to be discarded.
+     
 **Output**
 
 ![variable1](https://user-images.githubusercontent.com/110484152/194517207-5efc6488-6fac-4875-9662-034517e5fd57.png)  
@@ -255,8 +260,9 @@ The variable delay
 
 ![image](https://user-images.githubusercontent.com/110484152/194513072-c15f0044-66af-42cb-bec4-f28a4c5315da.png)
 
-
 **Explanation**  
+
+The output shows that, inside  the program we assign parameter delay as '2'.  First we take a = 1 at  5ns,after 2 clock cycles at 15ns  b is  not high. So the assertion is failed. Between 15ns to 25ns, a and b are high and assertion is passed. Between 25ns to 35ns,the effect of input a is low, so it is not evaluated. In addition to, between 35ns to 55ns the assertion is passed.
 
 
 
