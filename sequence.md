@@ -79,64 +79,32 @@ code snippet:
       x && y;
       endsequence  
 
-  
       property prop;
       @(posedge clk) seqA |-> seqB;
-      endproperty   
+      endproperty     
 
-In seqA,  x ##5 y shows the timimg relationship between 'x' and 'y' having  five clock ticks.  
-In seqB,  x && y shows logical relationship between 'x' and 'y' having logical AND operator.  
-Inside property(prop), we use overlapped implication operator (|->)  to evaluate the two sequences.  
-   
-**Program**
+      time_a1:assert property(prop)  $info("assertion passed");  else $error("assertion failed");
 
-      module seq1;
-      bit clk, x, y;
-      always #2 clk = ~clk;
-     
-      sequence seqA;
-      x ##5 y ;
-      endsequence
-     
-      sequence seqB;
-      x && y;
-      endsequence
- 
-      property prop;
-      @(posedge clk) seqA |-> seqB;
-      endproperty
-
-      time_a: assert property(prop) $info("assertion passed"); else $error("assertion failed");
-
-      initial begin
-      $dumpfile("dump.vcd");
-      $dumpvars;
-       x =  0;
-       y  = 0;
-       #4 x = 1;
-       y = 1;
-       #6 x = 0;
-       #6 y = 0;
-       #10 x = 1;
-       #20 y = 1;
-       #20; $finish;
-       end
-       endmodule    
-
-
-In seqA, if x is high, then after 5 clock ticks , the y will be evaluated and it should be high.  
-In seqB, if x  and y are both high ,then the seqB is evaluated .
-Inside the property 'seqA |-> seqB ' which  indicates if seqA is true, the seqB will be evaluated at the same cycle using overlapped implication operator .If it is true, the assertion will be passed otherwise it fails.  
+* In seqA,  x ##5 y shows the timimg relationship between 'x' and 'y' having  five clock ticks.  
+* In seqB,  x && y shows logical relationship between 'x' and 'y' having logical AND operator.  
+* Inside property(prop), we use overlapped implication operator (|->)  to evaluate the two sequences.  
+* In seqA, if x is high, then after 5 clock ticks , the y will be evaluated and it should be high.  
+* In seqB, if x  and y are both high ,then the seqB is evaluated .
+* Inside the property 'seqA |-> seqB ' which  indicates if seqA is true, the seqB will be evaluated at the same cycle using overlapped implication operator .If it is true, the assertion will be passed otherwise it fails.  
   
 **output**  
 
-![seq1](https://user-images.githubusercontent.com/110484152/194245495-d3b9270b-f38f-4d93-a1b3-6ac36c073f70.png)     
+The  figure below  shows that the output of sequence in assertions.
 
-   
+![seq1](https://user-images.githubusercontent.com/110484152/194245495-d3b9270b-f38f-4d93-a1b3-6ac36c073f70.png)   
+
+                                                   Fig 2: Sequence output  
+
 **Waveform**  
 
-![seq wavwform](https://user-images.githubusercontent.com/110484152/194350814-14a2837a-2fba-4ce5-bdfb-c8607e67dab6.png)
+![seq wavwform](https://user-images.githubusercontent.com/110484152/194350814-14a2837a-2fba-4ce5-bdfb-c8607e67dab6.png)  
 
+                                                    Fig 3: Sequence Waveform  
 
 **Explanation**    
 
@@ -149,6 +117,7 @@ The output shows that  in seqA,  x=1 at 30ns and after 5 clock cycles, y=1 at 50
 Sequences can have formal arguments in order to make sequences reusable. 
 Formal arguments are optional and can have default values.  
  
+Code Snippet:  
 
     module formal_argument;
     bit clk, q, r, en;
@@ -164,30 +133,17 @@ Formal arguments are optional and can have default values.
     
     logical_exp: assert property(prop(en)) $info("assertion passed"); else $error("assertion failed");
     
-    initial begin
-    // $dumpfile("dump.vcd");
-    // $dumpvars;
-    q = 0;
-    r = 0;
-    #4 q = 1;
-    #4 r = 1;
-    #6 q = 0;
-    #6 r = 0;
-    en = 1;
-    #10 q = 1;
-    #20 r = 1;
-    #20; $finish;
-    end
-    endmodule    
-
 **Output**  
 
 ![formal](https://user-images.githubusercontent.com/110484152/194312442-793a5d24-8e3f-424e-ac26-11ca01b9bce8.png)    
 
+                                           Fig 4: Formal_argument Output   
+
 **Waveform**  
 
-![formal seq](https://user-images.githubusercontent.com/110484152/194351127-6d985b4a-cd0d-48bb-9b3b-1354d42de70a.png)
+![formal seq](https://user-images.githubusercontent.com/110484152/194351127-6d985b4a-cd0d-48bb-9b3b-1354d42de70a.png)   
 
+                                            Fig 5: Output Waveform   
 
 **Explanation**   
 
@@ -215,23 +171,8 @@ a ##5 b;
 
 The variable delay works as loops. It is the main advantage over static delay. 
       
-
-     module variable;
-     bit clk,a,b;
-     int parameter_delay;
-     always #5 clk = ~clk;
-    
-     initial begin
      parameter_delay = 2;
-     a=1; b = 0;
-     #20 a=0; b = 1;
-     #10 a=1;
-     #15 a=0; b = 1;
-     #10 a=1; b = 0;
-     #15;
-     $finish;
-     end 
-   
+    
      sequence delay_sequence(variable_delay);
      int delay;
      (1,delay=variable_delay) ##0 first_match((1,delay=delay-1) [*0:$] ##0 delay <=0);
@@ -240,8 +181,6 @@ The variable delay works as loops. It is the main advantage over static delay.
      a_1: assert property(@(posedge clk) a |-> delay_sequence(parameter_delay) |-> b)
      $info("assertion passed"); else $error("assertion failed");
      
-     endmodule  
-
 Explanation  
 
 * The  above program shows the example of variable delay in assertions. Inside  the program we assign parameter delay as '2'. This parameter_delay is copied to variable_delay, the variable value will be decremented on each clk cycle and checks for the value of ‘delay’ equals to ‘0’ .
@@ -253,23 +192,22 @@ The sequence delay_sequence has a variable parameter_delay which is passed from 
      
 **Output**    
 
+![variable1](https://user-images.githubusercontent.com/110484152/194517207-5efc6488-6fac-4875-9662-034517e5fd57.png)  
 
-![variable1](https://user-images.githubusercontent.com/110484152/194517207-5efc6488-6fac-4875-9662-034517e5fd57.png)    
+                                             Fig 6: Output Waveform    
 
 **Waveform**  
+
 parameter delay -2 
+![image](https://user-images.githubusercontent.com/110484152/194513072-c15f0044-66af-42cb-bec4-f28a4c5315da.png)   
 
-![image](https://user-images.githubusercontent.com/110484152/194513072-c15f0044-66af-42cb-bec4-f28a4c5315da.png)  
-
-parameter  delay - 4
-![variable waveform (1)](https://user-images.githubusercontent.com/110484152/194691792-fd011e60-60a0-42af-a2b3-068bfceaa111.png)
-
+                                             Fig 7:  Formal_argument Waveform
 
 **Explanation**  
 
 The output shows that, inside  the program we assign parameter delay as '2'.  First we take a = 1 at  5ns,after 2 clock cycles at 15ns  b is  not high. So the assertion is failed. Between 15ns to 25ns, a and b are high and assertion is passed. Between 25ns to 35ns,the effect of input a is low, so it is not evaluated. In addition to, between 35ns to 55ns the assertion is passed.
 
-
+----
 
 
 
