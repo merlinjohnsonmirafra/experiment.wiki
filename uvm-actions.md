@@ -20,7 +20,21 @@ There are in total six Simulator behaviours which can be associated with a parti
    Calls callback method  
 
 6.UVM_NO_ACTION   
-   Do nothing      
+   Do nothing        
+
+The default simulator action  associated with each of these Severity.  
+
+1. UVM_FATAL  - UVM_DISPLAY | UVM_EXIT  
+2. UVM_ERROR  -  UVM_DISPLAY | UVM_COUNT  
+3. UVM_WARNING - UVM_DISPLAY  
+4. UVM_INFO  -  UVM_DISPLAY  
+
+   
+ 
+
+
+
+
 
 code snippet:  
 
