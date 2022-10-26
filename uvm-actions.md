@@ -27,7 +27,10 @@ There are in total six Simulator behaviours which can be associated with a parti
    Calls callback method  
 
 6. **UVM_NO_ACTION**   
-   Do nothing        
+   Do nothing       
+
+7. **UVM_CALL_HOOK**  
+    Callback hook method  
 
 
 The default simulator action  associated with each of these Severity.  
