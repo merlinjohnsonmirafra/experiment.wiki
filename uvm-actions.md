@@ -43,16 +43,26 @@ The default simulator action  associated with each of these Severity.
 
 **code snippet**
 
-    task run_phase(uvm_phase phase);
-    super.run_phase(phase);
-    `uvm_info("AGT","This is id1 (info_none)", UVM_NONE);
-    `uvm_info("AGT","This is id2 (info_low)", UVM_LOW);
-    `uvm_info("AGT","This is id3 (info_medium)", UVM_MEDIUM);
-    `uvm_info("AGT","This is id4 (info_high)", UVM_HIGH);
-    `uvm_info("AGT","This is id5 (info_full)", UVM_FULL);
-    `uvm_info("AGT","This is id6 (info_low)", UVM_LOW);
-    `uvm_info("AGT","This is id7 (info-UVM_DEBUG)",UVM_DEBUG);
-     endtask
+    task run();
+
+     uvm_report_info(get_full_name(),
+     "This is information 1",UVM_NONE,`__FILE__,`__LINE__);
+
+     uvm_report_info(get_full_name(),
+     "This is information 2",UVM_LOW);
+
+     uvm_report_info(get_full_name(),
+     "This is information 3",150);
+
+     uvm_report_info(get_full_name(),
+     "This is information 4",UVM_MEDIUM);
+
+     uvm_report_warning(get_full_name(),
+     "Warning Messgae from rpting",UVM_LOW);
+
+     uvm_report_error(get_full_name(),
+     "Error Message from rpting \n\n",UVM_LOW);
+    endtask
 
 
 **Modify Simulator Default Action** 
