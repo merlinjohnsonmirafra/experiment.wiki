@@ -1,9 +1,11 @@
 # **UVM_action**   
 
-uvm_action is the behavior of the simulator during each uvm_severity defined.   
+UVM_action is the behaviour of the simulator during each uvm_severity defined.     
+
 
 ![image](https://user-images.githubusercontent.com/110484152/198088451-5521db7b-e137-4ced-907d-7eec77832ec3.png)   
 
+                          
                                                  Fig 1 : UVM_action 
  
 
@@ -27,6 +29,7 @@ There are in total six Simulator behaviours which can be associated with a parti
 6. **UVM_NO_ACTION**   
    Do nothing        
 
+
 The default simulator action  associated with each of these Severity.  
 
 1. UVM_FATAL  - UVM_DISPLAY | UVM_EXIT  
@@ -34,7 +37,8 @@ The default simulator action  associated with each of these Severity.
 3. UVM_WARNING - UVM_DISPLAY  
 4. UVM_INFO  -  UVM_DISPLAY  
 
-code snippet:  
+
+code snippet 
 
     task run_phase(uvm_phase phase);
     super.run_phase(phase);
@@ -47,6 +51,7 @@ code snippet:
     `uvm_info("AGT","This is id7 (info-UVM_DEBUG)",UVM_DEBUG);
      endtask
 
+
 **Modify Simulator Default Action** 
 
 UVM allows to bind a Reporting Severity with a particular valid Simulator Action. Usually its done inside the start_of_simulation() phase.  
@@ -57,14 +62,14 @@ Actions can be assigned using set_report_*_action() functions. These can be done
 * set_report_id_action(ID, Action);  
 * set_report_severity_id_action(Severity, ID, Action);[Highest Priority]     
 
-Code Snippet:  
+**Code Snippet**
 
 
 
  
 
 
-Output:  
+**Output**
 
 
 
