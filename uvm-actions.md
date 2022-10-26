@@ -76,17 +76,9 @@ Actions can be assigned using set_report_*_action() functions. These can be done
 * set_report_severity_id_action(Severity, ID, Action);     
 
 
-Using these methods, user can set the verbosity levels and set actions.    
+![image](https://user-images.githubusercontent.com/110484152/198121552-8214fe5b-d143-4377-b4f0-7c3f314b01f7.png)  
 
-function void set_report_severity_action
-(uvm_severity severity,uvm_action action)  
-
-function void set_report_id_action
-(string id,uvm_action action)  
-
-function void set_report_severity_id_action
-(uvm_severity severity,string id,uvm_action action)
-
+                                                Fig 2: Action Methods in UVM Reporting  
 
 **Code Snippet**   
 
