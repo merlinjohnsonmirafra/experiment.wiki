@@ -1,6 +1,11 @@
 # **UVM_action**   
 
-uvm_action is the behavior of the simulator during each uvm_severity defined.  
+uvm_action is the behavior of the simulator during each uvm_severity defined.   
+
+![image](https://user-images.githubusercontent.com/110484152/198088451-5521db7b-e137-4ced-907d-7eec77832ec3.png)   
+
+                                                 Fig 1 : UVM_action 
+ 
 
 There are in total six Simulator behaviours which can be associated with a particular UVM Reporting Severity depending upon the users choice.   
 
