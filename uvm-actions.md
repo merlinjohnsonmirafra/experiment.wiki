@@ -1,4 +1,4 @@
-UVM_action:    
+# **UVM_action**   
 
 uvm_action is the behavior of the simulator during each uvm_severity defined.  
 
@@ -20,7 +20,20 @@ There are in total six Simulator behaviours which can be associated with a parti
    Calls callback method  
 
 6.UVM_NO_ACTION   
-   Do nothing  
+   Do nothing      
+
+code snippet:  
+
+    task run_phase(uvm_phase phase);
+    super.run_phase(phase);
+    `uvm_info("AGT","This is id1 (info_none)", UVM_NONE);
+    `uvm_info("AGT","This is id2 (info_low)", UVM_LOW);
+    `uvm_info("AGT","This is id3 (info_medium)", UVM_MEDIUM);
+    `uvm_info("AGT","This is id4 (info_high)", UVM_HIGH);
+    `uvm_info("AGT","This is id5 (info_full)", UVM_FULL);
+    `uvm_info("AGT","This is id6 (info_low)", UVM_LOW);
+    `uvm_info("AGT","This is id7 (info-UVM_DEBUG)",UVM_DEBUG);
+     endtask
 
 Modify Simulator Default Action:  
 
@@ -28,8 +41,8 @@ UVM allows to bind a Reporting Severity with a particular valid Simulator Action
 
 Actions can be assigned using set_report_*_action() functions. These can be done for one or all in the priority order from lowest to highest. 
  
-set_report_severity_action(Severity, Action);[Lowest Priority]  
-set_report_id_action(ID, Action);  
-set_report_severity_id_action(Severity, ID, Action);[Highest Priority]   
+* set_report_severity_action(Severity, Action);[Lowest Priority]  
+* set_report_id_action(ID, Action);  
+* set_report_severity_id_action(Severity, ID, Action);[Highest Priority]   
 
  
