@@ -4,12 +4,18 @@ uvm_action is the behavior of the simulator during each uvm_severity defined.
 
 There are in total six Simulator behaviours which can be associated with a particular UVM Reporting Severity depending upon the users choice.   
 
-1.UVM_EXIT  
-2.UVM_COUNT  
-3.UVM_DISPLAY  
+1.UVM_EXIT    
+   Exit from simulation immediately.
+2.UVM_COUNT    
+   Increment global error count
+3.UVM_DISPLAY    
+   Display message on console
 4.UVM_LOG  
-5.UVM_CALL_BACK  
-6.UVM_NO_ACTION  
+   Captures message in a named file  
+5.UVM_CALL_BACK    
+   Calls callback method
+6.UVM_NO_ACTION   
+   Do nothing  
 
 Modify Simulator Default Action:  
 
