@@ -65,7 +65,7 @@ The default simulator action  associated with each of these Severity.
     endtask
 
 
-**Modify Simulator Default Action** 
+**Simulator Action Methods** 
 
 UVM allows to bind a Reporting Severity with a particular valid Simulator Action. Usually its done inside the start_of_simulation() phase.  
 
