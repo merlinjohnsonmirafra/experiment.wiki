@@ -2,8 +2,8 @@
 
 UVM_action is the behaviour of the simulator during each uvm_severity defined.     
 
-
-![image](https://user-images.githubusercontent.com/110484152/198088451-5521db7b-e137-4ced-907d-7eec77832ec3.png)   
+  
+![image](https://user-images.githubusercontent.com/110484152/198092247-96952116-1b70-4c9a-a832-4b3eca72cc61.png)
 
                           
                                                  Fig 1 : UVM_action 
