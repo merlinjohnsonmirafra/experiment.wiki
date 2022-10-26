@@ -88,12 +88,13 @@ function void set_report_severity_id_action
 (uvm_severity severity,string id,uvm_action action)
 
 
-**Code Snippet**
+**Code Snippet**   
 
-
-
- 
-
+      rpt1.set_report_severity_action(UVM_ERROR,UVM_NO_ACTION);
+      rpt2.set_report_id_action("rpt2",UVM_LOG);
+      rpt3.set_report_severity_id_action(UVM_ERROR,"rpt3",UVM_DISPLAY);
+      rpt4.set_report_severity_action(UVM_WARNING,UVM_EXIT);
+  
 
 **Output**
 
