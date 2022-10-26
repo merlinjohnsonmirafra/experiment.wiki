@@ -78,7 +78,7 @@ Actions can be assigned using set_report_*_action() functions. These can be done
 
 ![image](https://user-images.githubusercontent.com/110484152/198121552-8214fe5b-d143-4377-b4f0-7c3f314b01f7.png)  
 
-                                                Fig 2: Action Methods in UVM Reporting  
+                                         Fig 2: Action Methods in UVM Reporting  
 
 **Code Snippet**   
 
