@@ -4,22 +4,22 @@ uvm_action is the behavior of the simulator during each uvm_severity defined.
 
 There are in total six Simulator behaviours which can be associated with a particular UVM Reporting Severity depending upon the users choice.   
 
-1.**UVM_EXIT**    
+1. **UVM_EXIT**    
    Exit from simulation immediately.  
 
-2.**UVM_COUNT**    
+2. **UVM_COUNT**    
    Increment global error count  
 
-3.**UVM_DISPLAY**    
+3. **UVM_DISPLAY**    
    Display message on console  
 
-4.**UVM_LOG**  
+4. **UVM_LOG**  
    Captures message in a named file    
 
-5.**UVM_CALL_BACK**    
+5. **UVM_CALL_BACK**    
    Calls callback method  
 
-6.**UVM_NO_ACTION**   
+6. **UVM_NO_ACTION**   
    Do nothing        
 
 The default simulator action  associated with each of these Severity.  
@@ -42,7 +42,7 @@ code snippet:
     `uvm_info("AGT","This is id7 (info-UVM_DEBUG)",UVM_DEBUG);
      endtask
 
-Modify Simulator Default Action:  
+**Modify Simulator Default Action** 
 
 UVM allows to bind a Reporting Severity with a particular valid Simulator Action. Usually its done inside the start_of_simulation() phase.  
 
