@@ -80,13 +80,12 @@ Actions can be assigned using set_report_*_action() functions. These can be done
 
                                          Fig 2: Action Methods in UVM Reporting  
 
-**Code Snippet**   
+**Code Snippet 1**   
 
       rpt1.set_report_severity_action(UVM_ERROR,UVM_NO_ACTION);
       rpt2.set_report_id_action("rpt2",UVM_LOG);
       rpt3.set_report_severity_id_action(UVM_ERROR,"rpt3",UVM_DISPLAY);
-      rpt4.set_report_severity_action(UVM_ERROR,UVM_COUNT);
-      rpt5.set_report_severity_action(UVM_WARNING,UVM_EXIT);
+      //rpt4.set_report_severity_action(UVM_WARNING,UVM_EXIT);
 
 **Output**      
 
@@ -95,8 +94,36 @@ Actions can be assigned using set_report_*_action() functions. These can be done
                                                  Fig 3:  Action Output 
 
 
-**Explanation**  
+**Explanation**     
 
+
+**Code Snippet 2**
+
+      rpt1.set_report_severity_action(UVM_ERROR,UVM_NO_ACTION);
+      rpt2.set_report_id_action("rpt2",UVM_LOG);
+      rpt3.set_report_severity_id_action(UVM_ERROR,"rpt3",UVM_DISPLAY);
+      rpt4.set_report_severity_action(UVM_WARNING,UVM_EXIT);
+  
+
+
+**Output**    
+
+
+**Explanation** 
+
+
+**Code Snippet 3**    
+
+       rpt1.set_report_severity_action(UVM_ERROR,UVM_NO_ACTION);
+       rpt2.set_report_id_action("rpt2",UVM_LOG);
+       rpt3.set_report_severity_id_action(UVM_ERROR,"rpt3",UVM_DISPLAY);
+       rpt4.set_report_severity_action(UVM_ERROR,UVM_COUNT);
+      
+
+**Output**    
+
+
+**Explanation**
 
 
 
