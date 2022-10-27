@@ -27,10 +27,7 @@ There are in total six Simulator behaviours which can be associated with a parti
    Calls callback method  
 
 6. **UVM_NO_ACTION**   
-   Do nothing       
-
-7. **UVM_CALL_HOOK**  
-    Callback hook method  
+   Do nothing        
 
 
 The default simulator action  associated with each of these Severity.  
@@ -120,7 +117,10 @@ Actions can be assigned using set_report_*_action() functions. These can be done
        rpt4.set_report_severity_action(UVM_ERROR,UVM_COUNT);
       
 
-**Output**    
+**Output**      
+
+
+![code1 output](https://user-images.githubusercontent.com/110484152/198207635-4f1e79ce-6fee-4a30-a823-000601d82eb0.png)
 
 
 **Explanation**
