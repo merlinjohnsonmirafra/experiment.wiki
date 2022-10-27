@@ -86,7 +86,7 @@ Actions can be assigned using set_report_*_action() functions. These can be done
 
 **Output**      
 
-![code1 output](https://user-images.githubusercontent.com/110484152/198207635-4f1e79ce-6fee-4a30-a823-000601d82eb0.png)  
+  
 
                                                  Fig 3:  Action Output 
 
@@ -105,6 +105,11 @@ Actions can be assigned using set_report_*_action() functions. These can be done
 
 **Output**    
 
+![code1 output](https://user-images.githubusercontent.com/110484152/198207635-4f1e79ce-6fee-4a30-a823-000601d82eb0.png)  
+
+                                                   Fig 4: Code Snippet 2 Output 
+  
+
 
 **Explanation** 
 
@@ -120,7 +125,7 @@ Actions can be assigned using set_report_*_action() functions. These can be done
 **Output**      
 
 
-![code1 output](https://user-images.githubusercontent.com/110484152/198207635-4f1e79ce-6fee-4a30-a823-000601d82eb0.png)
+
 
 
 **Explanation**
