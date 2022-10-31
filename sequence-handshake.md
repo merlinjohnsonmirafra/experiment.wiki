@@ -2,106 +2,166 @@
 
 transaction class:  
 
-    class my_transaction extends uvm_sequence_item;
-  
-    `uvm_object_utils(my_transaction)
-  
-    rand bit cmd;
-    rand int addr;
-    rand int data;
-    
-    constraint c_addr { addr >= 0; addr < 256; }
-    constraint c_data { data >= 0; data < 256; }
-    
-    function new (string name = "");
-      super.new(name);
-    endfunction
-    
-    function string convert2string;
-    return $sformatf("cmd=%b, addr=%0d, data=%0d", cmd, addr, data);
-    endfunction
+    class transaction extends uvm_sequence_item;
+rand bit [3:0] a;
+rand bit [3:0] b;
 
-    function void do_copy(uvm_object rhs);
-      my_transaction tx;
-      $cast(tx, rhs);
-      cmd  = tx.cmd;
-      addr = tx.addr;
-      data = tx.data;
-    endfunction
-    
-    function bit do_compare(uvm_object rhs, uvm_comparer comparer);
-      my_transaction tx;
-      bit status = 1;
-      $cast(tx, rhs);
-      status &= (cmd  == tx.cmd);
-      status &= (addr == tx.addr);
-      status &= (data == tx.data);
-      return status;
-    endfunction
+function new(input string name = "transaction");
+super.new(name);
+endfunction
 
-    endclass: my_transaction   
+`uvm_object_utils_begin(transaction)
+`uvm_field_int(a,UVM_DEFAULT)
+`uvm_field_int(b,UVM_DEFAULT)
+`uvm_field_int(y,UVM_DEFAULT)
+`uvm_object_utils_end
 
+endclass  
 
-sequence class:  
+Sequence class
 
-     class sequence1 extends uvm_sequence#(transaction);
-     `uvm_object_utils(sequence1)
-      transaction trans;
+class sequence1 extends uvm_sequence#(transaction);
+`uvm_object_utils(sequence1)
+transaction trans;
 
-     function new(string path = "sequence1");
-     super.new(path);
-     endfunction
+function new(string name = "sequence1");
+super.new(name);
+endfunction
 
-     virtual task body();
-     repeat(3) begin
+virtual task body();
+ begin
 
-     //creating an item
-     trans = transaction::type_id::create("trans");
- 
-     //call the start_item task which will send the object to driver
-     start_item(trans);
-    `uvm_info("Sequence","\nstart_item() function call done",UVM_NONE);
+//creating an item
 
-    //randomizing
-     assert(trans.randomize);
-    `uvm_info("Sequence",$sformatf("random value, a:%0d , b:%0d" ,trans.a,trans.b), UVM_NONE);
+trans = transaction::type_id::create("trans");
 
-    //call finish_item method so that sequence waits untill the driver
-    //lets the sequencer know that this item has finished
-     finish_item(trans);
-    `uvm_info("Sequence","finish_item() function call done",UVM_NONE);
+//call the start_item task which will send the object to driver
+start_item(trans);
+`uvm_info("Sequence","start_item() function call done",UVM_NONE);
 
-    end
-    endtask
+//randomizing
+assert(trans.randomize);
+`uvm_info("Sequence",$sformatf("randomised value, a:%0d , b:%0d" ,trans.a,trans.b), UVM_NONE);
 
-    endclass   
+//call finish_item method so that sequence waits untill the driver
+//lets the sequencer know that this item has finished
 
+finish_item(trans);
+`uvm_info("Sequence","finish_item() function call done",UVM_NONE);
+
+end
+endtask
+
+endclass
 
 Driver class:  
 
      class driver extends uvm_driver#(transaction);
-    `uvm_component_utils(driver)
-     transaction trans;
+`uvm_component_utils(driver)
+transaction trans;
 
-     function new(input string inst = "DRV", uvm_component c);
-     super.new(inst,c);
-     endfunction
+function new(input string name = "DRV", uvm_component parent);
+super.new(name,parent);
+endfunction
 
-     virtual task run_phase(uvm_phase phase);
-     trans = transaction::type_id::create("trans");
-     forever begin
+virtual task run_phase(uvm_phase phase);
+trans = transaction::type_id::create("trans");
+forever begin
+//get an item from sequencer using get method
 
-     //get an item from sequencer using get method
-     seq_item_port.get_next_item(req);
-     `uvm_info("Driver", $sformatf("Item from sequencer, a : %0d b:%0d", req.a, req.b), UVM_NONE);
+`uvm_info("Driver", "Waiting for data from sequencer", UVM_NONE);
+seq_item_port.get_next_item(req);
+`uvm_info("Driver", $sformatf("Start driving data, a : %0d b:%0d", req.a, req.b), UVM_NONE);
 
-     //call the put method to send the request item back to sequencer
-     seq_item_port.item_done();
-     end
-     endtask
+//call the put method to send the request item back to sequencer
+seq_item_port.item_done();
+`uvm_info("Driver", $sformatf("Finish driving data, a : %0d b:%0d", req.a, req.b), UVM_NONE);
+end
+endtask
 
-     endclass   
+endclass  
 
+//Agent class
+
+class agent extends uvm_agent;
+`uvm_component_utils(agent)
+
+//Inbuilt uvm_sequencer class is used directly
+uvm_sequencer#(transaction) seqr;
+driver d;
+
+function new(string name = "agent", uvm_component parent = null);
+super.new(name, parent);
+endfunction
+
+virtual function void build_phase(uvm_phase phase);
+super.build_phase(phase);
+d = driver::type_id::create("DRV",this);
+seqr = uvm_sequencer#(transaction)::type_id::create("seqr", this);
+endfunction
+
+//Connecting driver and sequencer
+
+virtual function void connect_phase(uvm_phase phase);
+super.connect_phase(phase);
+d.seq_item_port.connect(seqr.seq_item_export);
+endfunction
+
+endclass
+
+//Environment class
+
+class env extends uvm_env;
+`uvm_component_utils(env)
+
+agent a;
+sequence1 s1;
+
+function new(string name = "env", uvm_component parent = null);
+super.new(name, parent);
+endfunction
+
+virtual function void build_phase(uvm_phase phase);
+super.build_phase(phase);
+a = agent::type_id::create("a", this);
+s1= sequence1::type_id::create("s1");
+endfunction
+
+//Objection is used to hold the simulator  
+  
+virtual task run_phase(uvm_phase phase);
+phase.raise_objection(this);
+s1.start(a.seqr);
+phase.drop_objection(this);
+endtask
+
+endclass
+
+//test class
+
+class test extends uvm_test;
+`uvm_component_utils(test)
+
+env e;
+
+function new(string name = "test", uvm_component parent = null);
+super.new(name, parent);
+endfunction
+
+virtual function void build_phase(uvm_phase phase);
+super.build_phase(phase);
+e = env::type_id::create("e", this);
+endfunction
+endclass
+
+
+module tb;
+initial begin
+run_test("test");
+end
+endmodule
+
+                                                         
 
 
 As we know the uvm_sequence class is a parameterised class. Here, we are creating a class "sequence1" by extending the uvm_sequence class and passing a parameter "transaction" which is our extended class of uvm_sequence_item where we ate creating data transactions. As these are object classes, we need to register it using `uvm_object_utils(). Function new for creating a memory block for the class (same as system Verilog). We can define the predefined methods inside the body() method which is already present in the uvm_sequence class. Here, we are using the object "trans" to the transaction class and creating it using the create() method. Firstly the sequence is waiting for the driver's response using the wait_for_grant() method. Once the grant is received it will randomize the transactions using randomize() function. Then it will create a send request to the driver using the send_request() method. Once the request is received wait_for_item() method will be executed.  
