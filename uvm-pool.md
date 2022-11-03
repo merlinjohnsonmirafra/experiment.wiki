@@ -7,5 +7,7 @@ Get the event handle from event pool
 
 `uvm_event instancename =  uvm_event_pool::get_global(“event_name”)`   
 
-`get_global` : returns the specified item instance from the global item pool.  
+`get_global` : returns the specified item instance from the global item pool.    
+
+
 
