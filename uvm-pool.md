@@ -1,0 +1,11 @@
+# UVM Event Pool   
+
+The UVM event provides synchronization between processes. 
+The uvm_event_pool maintains a pool of uvm_events that helps to share the uvm_event handle across various testbench components.  uvm_event_pool is a pool that stores the uvm_events.uvm_event is used to synchronize the two processes. If the processes to trigger and wait for a trigger of an event are running in different components then it is required to share the event handle across the components. The uvm_event class makes it easy by providing uvm_event_pool.     
+
+Get the event handle from event pool  
+
+`uvm_event instancename =  uvm_event_pool::get_global(“event_name”)`   
+
+`get_global` : returns the specified item instance from the global item pool.  
+
