@@ -9,5 +9,15 @@ Get the event handle from event pool
 
 `get_global` : returns the specified item instance from the global item pool.    
 
+code snippet:  
+
+
+
+## UVM_object_string_pool    
+
+
+
+       
+
 
 
