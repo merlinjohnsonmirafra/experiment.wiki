@@ -1,9 +1,12 @@
 # UVM_OBJECT_STRING_POOL #(T)  
 
-This provides a specialization of generic uvm_pool #(KEY,T)     
+This provides a specialization of generic uvm_pool #(KEY,T) class for an associative array of uvm_object based objects indexed by string. Specialization of uvm_object_string_pool class includes  uvm_event_pool. The uvm_event_pool means that uvm_object_string_pool storing uvm_event.  
+
+**UVM_OBJECT_STRING_POOL #(T)  Methods**
+
+![string pool ss](https://user-images.githubusercontent.com/110484152/200131836-760ce51a-47a6-4b0e-b464-3aa1a4c4b9c2.png)  
 
 
-![string pool ss](https://user-images.githubusercontent.com/110484152/200131836-760ce51a-47a6-4b0e-b464-3aa1a4c4b9c2.png)
 
 
 The UVM event provides synchronization between processes. 
