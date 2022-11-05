@@ -1,4 +1,6 @@
-# UVM EVENT_OBJECT_STRING_POOL     
+# UVM_OBJECT_STRING_POOL #(T)  
+
+This provides a specialization of generic uvm_pool #(KEY,T)     
 
 
 ![string pool ss](https://user-images.githubusercontent.com/110484152/200131836-760ce51a-47a6-4b0e-b464-3aa1a4c4b9c2.png)
