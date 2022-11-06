@@ -4,13 +4,14 @@ This provides a specialization of generic uvm_pool #(KEY,T) class for an associa
 
 **UVM_OBJECT_STRING_POOL #(T)  Methods**
 
-![string pool ss](https://user-images.githubusercontent.com/110484152/200131836-760ce51a-47a6-4b0e-b464-3aa1a4c4b9c2.png)  
+![string pool ss](https://user-images.githubusercontent.com/110484152/200131836-760ce51a-47a6-4b0e-b464-3aa1a4c4b9c2.png)    
+
+                                           Fig 1: uvm_object_string_pool methods    
 
 
 
 
-The UVM event provides synchronization between processes. 
-The uvm_event_pool maintains a pool of uvm_events that helps to share the uvm_event handle across various testbench components.  uvm_event_pool is a pool that stores the uvm_events.uvm_event is used to synchronize the two processes. If the processes to trigger and wait for a trigger of an event are running in different components then it is required to share the event handle across the components. The uvm_event class makes it easy by providing uvm_event_pool.     
+The uvm_event_pool is the specialization example of the uvm_object_string_pool. The uvm_event_pool maintains a pool of uvm_events that helps to share the uvm_event handle across various testbench components.  uvm_event_pool is a pool that stores the uvm_events. uvm_event is used to synchronize the two processes. If the processes to trigger and wait for a trigger of an event are running in different components then it is required to share the event handle across the components. The uvm_event class makes it easy by providing uvm_event_pool.     
 
 Get the event handle from event pool  
 
