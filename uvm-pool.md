@@ -23,7 +23,12 @@ code snippet:
 
 
 
-## UVM_object_string_pool    
+
+
+screenshot:  
+
+![pool ss](https://user-images.githubusercontent.com/110484152/200222577-722e7780-b246-45cd-8a18-dce87f7103cf.png)
+   
 
 
 
