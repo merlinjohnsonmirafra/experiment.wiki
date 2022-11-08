@@ -68,20 +68,19 @@ code snippet:
          super.new(name, parent);
          endfunction
 
-   
-
-
-
-
-
-
-Output:  
+   Output:  
 
   ![pool ss](https://user-images.githubusercontent.com/110484152/200222577-722e7780-b246-45cd-8a18-dce87f7103cf.png)  
 
                                         Fig 3: Output of uvm_event_pool  
 
-Explanation  
+Explanation    
+
+CompA triggers the event after 5 time-units and compB and compC waits for the event to be triggered. After 5 units  compA will be after trigger the event and compB and compC will get trigger the event   
+
+`uvm_event_pool::get_global(“myevent”)` returns an event handle with the event name as “myevent”.    
+The compB has uvm_event instance name as e1 and componentC has uvm_event instance name as e2. But both event instances refer to the same event.
+
 
 
    
