@@ -86,7 +86,7 @@ The compB has uvm_event instance name as e1 and componentC has uvm_event instanc
 
 
 sr. no. |**Methods**|**Description**|  
-|:--|:---------------------- | :-------------| 
+|:--|:---------------------------- | :-------------| 
 |1.| function new ( string name = “” ) | Creates pool for the given name |      
 |2.| static function T get_global ( KEY key ) |Returns the specified item instance from the global item pool|   
 |3.| static function this_type get_global_pool () | Returns the singleton global pool for the item of type T.y|  
