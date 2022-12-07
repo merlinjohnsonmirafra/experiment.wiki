@@ -30,28 +30,35 @@ pslverr | Slave interface | This signal indicates a transfer failure. APB periph
 
 Write operation without wait state
 
-![Write transfer with no wait states](https://user-images.githubusercontent.com/110484152/206101559-dfd02d7a-bfd7-43ad-b90c-3e3548f36359.png)  
+![Write transfer with no wait states](https://user-images.githubusercontent.com/110484152/206101559-dfd02d7a-bfd7-43ad-b90c-3e3548f36359.png)   
 
+                                                        Fig : Write operation without wait state    
+
+At T1, a write transfer starts with address PADDR, write data PWDATA, write signal PWRITE, and select signal PSEL, being registered at the rising edge of PCLK. This is called the Setup phase of the write transfer.At T2, enable signal PENABLE, and ready signal PREADY, are registered at the rising edge of PCLK.When asserted, PENABLE indicates the start of the Access phase of the transfer. When asserted, PREADY indicates that the slave can complete the transfer at the next rising edge of PCLK. The address PADDR, write data PWDATA, and control signals all remain valid until thetransfer completes at T3, the end of the Access phase. The enable signal PENABLE, is deasserted at the end of the transfer. The select signal PSEL, is also deasserted unless the transfer is to be followed immediately by another transfer to the same peripheral.
 
 write operation with wait state   
 
-![Write transfer with wait states](https://user-images.githubusercontent.com/110484152/206101741-429ba7e7-fa3f-4730-961d-74b54638c511.png)  
+![Write transfer with wait states](https://user-images.githubusercontent.com/110484152/206101741-429ba7e7-fa3f-4730-961d-74b54638c511.png)    
 
+                                                        Fig : write operation with wait state    
 
-
+   
+ 
 Read operation  
 
 
 Read operation without wait state   
 
-![Read transfer with no wait states](https://user-images.githubusercontent.com/110484152/206102010-01797a26-2158-46ec-85ae-b3f3e533d9fb.png)    
+![Read transfer with no wait states](https://user-images.githubusercontent.com/110484152/206102010-01797a26-2158-46ec-85ae-b3f3e533d9fb.png)   
 
+                                                       Fig : Read operation without wait state     
 
-
-
+   
 Read operation with wait state    
 
-![Read transfer with wait states](https://user-images.githubusercontent.com/110484152/206102156-32528abf-97e3-4286-ae69-61e52766ee76.png)  
+![Read transfer with wait states](https://user-images.githubusercontent.com/110484152/206102156-32528abf-97e3-4286-ae69-61e52766ee76.png)    
+
+                                                       Fig : Read operation with wait state     
 
 
  
