@@ -61,14 +61,16 @@ During read operation the PENABLE,PSEL,PADDR,PWRITE,signals are asserted at the 
 PREADY, are asserted and PRDATA is also read during this phase.The slave must provide the data before the end of the read transfer.  
   
 1. Without wait state  
-* The read transfer with the address,write signal and select signal all changing after the rising edge of the clock.
-* The first clock cycle of the transfer is called setup phase.
-* After following the clock edge of the enable signal is asserted,PENABLE,and this indicates that the Access phase is taking place.  
-* The address and the control signal all remain valid throughout the Access phase.The slave must provide the data before the end of the read transfer.  
-* The transfer completes at the end of this cycle.  
-* The enable signal,PENABLE, is de-asserted at the end of the transfer.   
- 
-2. With wait state  
+At T1, a read transfer starts with address ADDR1, PWRITE asserted LOW and select signal PSEL registered at the rising edge of the core clock. This is the setup phase of the write transfer.
+At T2, PENABLE is registered at the rising edge of the core clock and held HIGH until the HBM2 controller asserts PREADY HIGH. The values of PADDR, PSEL, PENABLE and PWRITE must remain unchanged while PREADY remains LOW.
+At Tx, when PREADY goes HIGH, Read Data is available on the PRDATA bus. PREADY stays HIGH only for one clock cycle.
+PENABLE is deasserted at the end of the transfer. The select signal PSEL, is also deasserted unless the transfer is to be followed immediately by another transfer.
+2. With wait state     
+
+At T1, a read transfer starts with address ADDR1, PWRITE asserted LOW and select signal PSEL registered at the rising edge of the core clock. This is the setup phase of the write transfer.
+At T2, PENABLE is registered at the rising edge of the core clock and held HIGH until the HBM2 controller asserts PREADY HIGH. The values of PADDR, PSEL, PENABLE and PWRITE must remain unchanged while PREADY remains LOW.
+At Tx, when PREADY goes LOW, Read Data is available on the PRDATA bus. When PREADY  goes HIGH only, Read data will happen.
+PENABLE is deasserted at the end of the transfer. The select signal PSEL, is also deasserted unless the transfer is to be followed immediately by another transfer.
 
 
    
