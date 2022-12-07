@@ -22,12 +22,12 @@ pslverr | Slave interface | This signal indicates a transfer failure. APB periph
 </body>
 </html>      
 
-**PPROT**  
+### **PPROT**  
 
 To support complex system designs, it is often necessary for both the interconnect and other devices in the system to provide protection against illegal transactions. For the APB interface, this protection is provided by the PPROT[2:0] signals.
 The three levels of access protection are:  
 
-Normal or privileged, PPROT[0]  
+PPROT[0]  
 • LOW indicates a normal access  
 • HIGH indicates a privileged access.  
 
@@ -72,12 +72,12 @@ Exit from the ACCESS state is controlled by the PREADY signal from the slave:
 
 ## **APB Timing Diagrams**   
 
-**1. Write Operation**
+**1. Write Operation**  
 **2. Read Operation **  
 
-**1. Write Operation**
+**Write Operation**
   
-Two types of Write Operation:   
+Two types of Write Transfers:   
 
 * **Write operation without wait state**
 
@@ -87,7 +87,7 @@ Two types of Write Operation:
 
 At T1, a write transfer starts with address PADDR, write data PWDATA, write signal PWRITE, and select signal PSEL, being registered at the rising edge of PCLK. This is called the Setup phase of the write transfer.At T2, enable signal PENABLE, and ready signal PREADY, are registered at the rising edge of PCLK.When asserted, PENABLE indicates the start of the Access phase of the transfer. When asserted, PREADY indicates that the slave can complete the transfer at the next rising edge of PCLK. The address PADDR, write data PWDATA, and control signals all remain valid until thetransfer completes at T3, the end of the Access phase. The enable signal PENABLE, is deasserted at the end of the transfer. The select signal PSEL, is also deasserted unless the transfer is to be followed immediately by another transfer to the same peripheral.
 
-* **Write transfer with wait states:**
+* **Write transfer with wait state**
 
 ![Write transfer with wait states](https://user-images.githubusercontent.com/110448382/206107560-0276f6d1-f4ae-4848-9d61-68e139231999.png)
 
@@ -99,16 +99,17 @@ At the next rising edge of the clock T4, the PENABLE signal asserted, This is ca
 During an Access phase, when PENABLE is HIGH, the slave extends the transfer by driving PREADY LOW. At the clock edge T4 to T6 PENABLE Signal HIGH and PREADY is LOW this is wait state.  
 At the clock edge T7 PREADY goes HIGH at that clock cycle transaction completes.    
 
-**2.READ Operation**     
+**2.READ Operation**   
+    
 During read operation the PENABLE, PSEL, PADDR, PWRITE, signals are asserted at the clock edge T1(SETUP CYCLE).At the clock edge T2,(ACCESS cycle),PENABLE, PREADY, are asserted and PRDATA is also read during this phase. The slave must provide the data before the end of the read tr
  
-Two types of Read Transfers is described below:  
+Two types of Read Transfers:  
    
 * **Read Without wait state**    
 
 ![Read transfer with no wait states](https://user-images.githubusercontent.com/110448382/206117415-88b84482-da07-4a6c-bcbd-c66880a9e260.png)
 
-                                      Figure no. : Read transfer with no wait states
+                                      Figure no. : Read transfer with no wait state
 
 At T1, a read transfer starts with address ADDR1, PWRITE asserted LOW and select signal PSEL registered at the rising edge of the core clock. This is the setup phase of the write transfer.
 At T2, PENABLE is registered at the rising edge of the core clock and held HIGH until asserts PREADY HIGH. The values of PADDR, PSEL, PENABLE and PWRITE must remain unchanged while PREADY remains LOW.
@@ -119,12 +120,12 @@ PENABLE is deasserted at the end of the transfer. The select signal PSEL, is als
 
 ![Read transfer with wait states](https://user-images.githubusercontent.com/110448382/206117680-8b1faf42-3088-4ceb-b54a-45990ab0c8b0.png)
 
-                                      Figure no. : Read transfer with wait states
+                                                Figure no. : Read transfer with wait state
 
 At T1, a read transfer starts with address ADDR1, PWRITE asserted LOW and select signal PSEL registered at the rising edge of the core clock. This is the setup phase of the write transfer.
 At T2, PENABLE is registered at the rising edge of the core clock and held HIGH until  asserts PREADY HIGH. The values of PADDR, PSEL, PENABLE and PWRITE must remain unchanged while PREADY remains LOW.
 At Tx, when PREADY goes LOW,slave can drive PREADY = 0 to introduce wait or some extra time delay to master
-When PREADY is high,slave must provide RDATA before the end of read transfer before T4
+When PREADY is high, slave must provide RDATA before the end of read transfer before T4
 
 
    
