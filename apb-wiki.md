@@ -30,9 +30,9 @@ pslverr | Slave interface | This signal indicates a transfer failure. APB periph
 
 Write operation without wait state
 
-![Write transfer with no wait states](https://user-images.githubusercontent.com/110484152/206101559-dfd02d7a-bfd7-43ad-b90c-3e3548f36359.png)   
+![Write transfer with no wait states](https://user-images.githubusercontent.com/110448382/206117238-0ab5ecf9-f842-48d6-8aa8-ca582c82382c.png)   
 
-                                                        Fig : Write operation without wait state    
+                                       Figure no. : Write operation without wait state    
 
 At T1, a write transfer starts with address PADDR, write data PWDATA, write signal PWRITE, and select signal PSEL, being registered at the rising edge of PCLK. This is called the Setup phase of the write transfer.At T2, enable signal PENABLE, and ready signal PREADY, are registered at the rising edge of PCLK.When asserted, PENABLE indicates the start of the Access phase of the transfer. When asserted, PREADY indicates that the slave can complete the transfer at the next rising edge of PCLK. The address PADDR, write data PWDATA, and control signals all remain valid until thetransfer completes at T3, the end of the Access phase. The enable signal PENABLE, is deasserted at the end of the transfer. The select signal PSEL, is also deasserted unless the transfer is to be followed immediately by another transfer to the same peripheral.
 
@@ -42,7 +42,7 @@ write operation with wait state
 
 ![Write transfer with wait states](https://user-images.githubusercontent.com/110448382/206107560-0276f6d1-f4ae-4848-9d61-68e139231999.png)
 
-                        Figure no. : Write transfer with wait states
+                                      Figure no. : Write transfer with wait states
 
 
 From T1 to T2 all the signals are LOW so this state is **IDLE** state.  
@@ -60,12 +60,23 @@ Two types of Read Transfers is described below:
 During read operation the PENABLE,PSEL,PADDR,PWRITE,signals are asserted at the clock edge T1(SETUP CYCLE).At the clock edge T2,(ACCESS cycle),PENABLE,
 PREADY, are asserted and PRDATA is also read during this phase.The slave must provide the data before the end of the read transfer.  
   
-1. Without wait state  
+1. Without wait state    
+
+![Read transfer with no wait states](https://user-images.githubusercontent.com/110448382/206117415-88b84482-da07-4a6c-bcbd-c66880a9e260.png)
+
+                                      Figure no. : Read transfer with no wait states
+
+
 At T1, a read transfer starts with address ADDR1, PWRITE asserted LOW and select signal PSEL registered at the rising edge of the core clock. This is the setup phase of the write transfer.
 At T2, PENABLE is registered at the rising edge of the core clock and held HIGH until the HBM2 controller asserts PREADY HIGH. The values of PADDR, PSEL, PENABLE and PWRITE must remain unchanged while PREADY remains LOW.
 At Tx, when PREADY goes HIGH, Read Data is available on the PRDATA bus. PREADY stays HIGH only for one clock cycle.
 PENABLE is deasserted at the end of the transfer. The select signal PSEL, is also deasserted unless the transfer is to be followed immediately by another transfer.
 2. With wait state     
+
+
+![Read transfer with wait states](https://user-images.githubusercontent.com/110448382/206117680-8b1faf42-3088-4ceb-b54a-45990ab0c8b0.png)
+
+                                      Figure no. : Read transfer with wait states
 
 At T1, a read transfer starts with address ADDR1, PWRITE asserted LOW and select signal PSEL registered at the rising edge of the core clock. This is the setup phase of the write transfer.
 At T2, PENABLE is registered at the rising edge of the core clock and held HIGH until the HBM2 controller asserts PREADY HIGH. The values of PADDR, PSEL, PENABLE and PWRITE must remain unchanged while PREADY remains LOW.
