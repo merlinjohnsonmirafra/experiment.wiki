@@ -1,8 +1,5 @@
 ## **APB signals**   
 
-<html>
-<body>
-<!--StartFragment-->
 
 Signals | Source | Description
 -- | -- | --
@@ -17,10 +14,6 @@ pwdata | APB bridge | Write data. This bus is driven by the peripheralbus bridge
 pstrb | APB bridge | Write strobes. This signal indicates when byte lanes to update during a write transfer. There is one write strobe for each eight bits of the write data bus. Therefore, pstrb[n] corresponds to pwdata[(8n+7):(8n)]. Write strobes must not be active during a read transfer.
 pready | Slave interface | Ready. The Slave uses this signal to extend an APB transfer. prdata Slave interface Read Data.The selected slave drives this bus during read cycles when pwrite is LOW. This bus can be up to 32-bits wide.
 pslverr | Slave interface | This signal indicates a transfer failure. APB peripherals are not required to support the pslverr pin. This is true for both existing and new APB peripheral designs. Where a peripheral does not include this PIN then the appropriate input to the APB bridge is tied LOW.
-
-<!--EndFragment-->
-</body>
-</html>      
 
 ### **PPROT**  
 
