@@ -100,9 +100,10 @@ PREADY, are asserted and PRDATA is also read during this phase.The slave must pr
 
 
 At T1, a read transfer starts with address ADDR1, PWRITE asserted LOW and select signal PSEL registered at the rising edge of the core clock. This is the setup phase of the write transfer.
-At T2, PENABLE is registered at the rising edge of the core clock and held HIGH until the HBM2 controller asserts PREADY HIGH. The values of PADDR, PSEL, PENABLE and PWRITE must remain unchanged while PREADY remains LOW.
+At T2, PENABLE is registered at the rising edge of the core clock and held HIGH until asserts PREADY HIGH. The values of PADDR, PSEL, PENABLE and PWRITE must remain unchanged while PREADY remains LOW.
 At Tx, when PREADY goes HIGH, Read Data is available on the PRDATA bus. PREADY stays HIGH only for one clock cycle.
-PENABLE is deasserted at the end of the transfer. The select signal PSEL, is also deasserted unless the transfer is to be followed immediately by another transfer.
+PENABLE is deasserted at the end of the transfer. The select signal PSEL, is also deasserted unless the transfer is to be followed immediately by another transfer.  
+
 2. With wait state     
 
 
@@ -111,9 +112,9 @@ PENABLE is deasserted at the end of the transfer. The select signal PSEL, is als
                                       Figure no. : Read transfer with wait states
 
 At T1, a read transfer starts with address ADDR1, PWRITE asserted LOW and select signal PSEL registered at the rising edge of the core clock. This is the setup phase of the write transfer.
-At T2, PENABLE is registered at the rising edge of the core clock and held HIGH until the HBM2 controller asserts PREADY HIGH. The values of PADDR, PSEL, PENABLE and PWRITE must remain unchanged while PREADY remains LOW.
-At Tx, when PREADY goes LOW, Read Data is available on the PRDATA bus. When PREADY  goes HIGH only, Read data will happen.
-PENABLE is deasserted at the end of the transfer. The select signal PSEL, is also deasserted unless the transfer is to be followed immediately by another transfer.
+At T2, PENABLE is registered at the rising edge of the core clock and held HIGH until  asserts PREADY HIGH. The values of PADDR, PSEL, PENABLE and PWRITE must remain unchanged while PREADY remains LOW.
+At Tx, when PREADY goes LOW,slave can drive PREADY = 0 to introduce wait or some extra time delay to master
+When PREADY is high,slave must provide RDATA before the end of read transfer before T4
 
 
    
