@@ -20,7 +20,27 @@ pslverr | Slave interface | This signal indicates a transfer failure. APB periph
 
 <!--EndFragment-->
 </body>
-</html>       
+</html>      
+
+PPROT:  
+
+To support complex system designs, it is often necessary for both the interconnect and other devices in the system to provide protection against illegal transactions. For the APB interface, this protection is provided by the PPROT[2:0] signals.
+The three levels of access protection are:
+
+Normal or privileged, PPROT[0]
+• LOW indicates a normal access
+• HIGH indicates a privileged access.
+
+PPROT[1]
+• LOW indicates a secure access
+• HIGH indicates a non-secure access.
+
+Data or Instruction, PPROT[2]
+• LOW indicates a data access
+• HIGH indicates an instruction access.  
+
+PSTRB:  
+
 
 
 ## **APB FSM**   
