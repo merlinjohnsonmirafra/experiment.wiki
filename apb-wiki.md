@@ -20,7 +20,16 @@ pslverr | Slave interface | This signal indicates a transfer failure. APB periph
 
 <!--EndFragment-->
 </body>
-</html>    
+</html>       
+
+
+
+
+## FSM  
+
+
+
+ 
 
 ## APB Timing Diagrams   
 
