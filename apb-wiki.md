@@ -73,7 +73,7 @@ Exit from the ACCESS state is controlled by the PREADY signal from the slave:
 ## **APB Timing Diagrams**   
 
 **1. Write Operation**  
-**2. Read Operation **  
+**2. Read Operation**  
 
 **Write Operation**
   
