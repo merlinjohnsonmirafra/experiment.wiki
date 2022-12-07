@@ -58,7 +58,18 @@ Read operation with wait state
 
 ![Read transfer with wait states](https://user-images.githubusercontent.com/110484152/206102156-32528abf-97e3-4286-ae69-61e52766ee76.png)    
 
-                                                       Fig : Read operation with wait state     
+                                                       Fig : Read operation with wait state   
+## READ Transfer  
+Two types of Read Transfers is described below:  
+* without wait state
+* with wait state  
+During read operation the PENABLE,PSEL,PADDR,PWRITE,signals are asserted at the clock edge T1(SETUP CYCLE).At the clock edge T2,(ACCESS cycle),PENABLE,
+PREADY, are asserted and PRDATA is also read during this phase.The slave must provide the data before the end of the read transfer.  
+  
+1. Without wait state  
+
+ 
+    
 
 
  
