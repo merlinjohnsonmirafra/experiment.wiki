@@ -43,22 +43,7 @@ write operation with wait state
                                                         Fig : write operation with wait state    
 
    
- 
-Read operation  
-
-
-Read operation without wait state   
-
-![Read transfer with no wait states](https://user-images.githubusercontent.com/110484152/206102010-01797a26-2158-46ec-85ae-b3f3e533d9fb.png)   
-
-                                                       Fig : Read operation without wait state     
-
-   
-Read operation with wait state    
-
-![Read transfer with wait states](https://user-images.githubusercontent.com/110484152/206102156-32528abf-97e3-4286-ae69-61e52766ee76.png)    
-
-                                                       Fig : Read operation with wait state   
+    
 ## READ Transfer  
 Two types of Read Transfers is described below:  
 * without wait state
@@ -67,6 +52,17 @@ During read operation the PENABLE,PSEL,PADDR,PWRITE,signals are asserted at the 
 PREADY, are asserted and PRDATA is also read during this phase.The slave must provide the data before the end of the read transfer.  
   
 1. Without wait state  
+* The read transfer with the address,write signal and select signal all changing after the rising edge of the clock.
+* The first clock cycle of the transfer is called setup phase.
+* After following the clock edge of the enable signal is asserted,PENABLE,and this indicates that the Access phase is taking place.  
+* The address and the control signal all remain valid throughout the Access phase.The slave must provide the data before the end of the read transfer.  
+* The transfer completes at the end of this cycle.  
+* The enable signal,PENABLE, is de-asserted at the end of the transfer.   
+ 
+2. With wait state  
+
+
+   
 
  
     
