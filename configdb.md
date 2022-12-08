@@ -7,6 +7,9 @@
                                                   Fig 1: uvm_config example
 
 
+       
+
+
        class cfg extends uvm_object;
       `uvm_object_utils(cfg)
        int num1;
