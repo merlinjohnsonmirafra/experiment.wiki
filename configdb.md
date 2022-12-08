@@ -1,7 +1,10 @@
 # **UVM_CONFIG** 
 
-**1.How can we set 2 values of data using uvm_config_db?**  
-![Untitled](https://user-images.githubusercontent.com/110484152/206513806-2fcddbdc-56f2-41ab-be9a-3b4dd2c1383c.jpg)
+**1.How can we set 2 values of data using one uvm_config_db?**    
+
+![Untitled](https://user-images.githubusercontent.com/110484152/206513806-2fcddbdc-56f2-41ab-be9a-3b4dd2c1383c.jpg)  
+
+                                          Fig 1: uvm_config example
 
 
 
