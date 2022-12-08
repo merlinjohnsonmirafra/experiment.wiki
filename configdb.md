@@ -65,5 +65,26 @@ function void basic_test::build_phase(uvm_phase phase)
      ...
      env_h = video_env::type_id::create("env_h",this);
      ...
+endfunction   
+
+Inside drivers and monitors, object of video_cfg is retrieved in the build phase. 
+
+In the connect phase, local virtual interface is connected to the retrieved interface from configuration database. 
+
+class video_in_driver extends uvm_driver;
+  video_cfg cfg_h;
+  virtual video_if vif;
+endclass
+
+function void video_in_driver::build_phase(uvm_phase phase)
+  super.build_phase(phase);
+  if (!uvm_config_db #(video_cfg)::get (this,"","video_cfg",cfg_h))
+   `uvm_fatal(get_type_name(),"Failed to get video cfg in video_in_driver")
 endfunction
+
+function void video_in_driver::connect_phase(uvm_phase phase)
+  vif = cfg_h.vif;
+endfunction
+
+This establishes the required connections between DUT and drivers/monitors. Driver(s) can now drive stimulus to the DUT and monitor(s) can monitor DUT outputs.
  
