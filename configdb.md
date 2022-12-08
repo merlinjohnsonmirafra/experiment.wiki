@@ -1,7 +1,11 @@
 # **UVM_CONFIG** 
 
 **1.How can we set 4 values of data using uvm_config_db?**  
- 
+![Untitled](https://user-images.githubusercontent.com/110484152/206513806-2fcddbdc-56f2-41ab-be9a-3b4dd2c1383c.jpg)
+
+
+
+
       class cfg extends uvm_object;
       `uvm_object_utils(cfg)
        int num1;
