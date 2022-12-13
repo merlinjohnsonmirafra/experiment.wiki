@@ -40,7 +40,7 @@
 * The stream protocol defines the association between Transfers and Packets.  
 
 
-Timing Diagram  
+## Timing Diagram  
 
 
 ## 1.Write Transaction : single data item  
