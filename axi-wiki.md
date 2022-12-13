@@ -32,7 +32,7 @@ In AHB this is not possible. The AHB cannot issue another transaction, without f
 - It is to be noted again, that if there are no clock delays between a master and a slave, and if we assume only 1 master and 1 slave in the system, then again the AXI performance will be equal to AHB performance, if we are doing only reads or only writes.
 
 
-# **AXI Protocol Features:**
+## **AXI Protocol Features:**
 
 The key features of the AXI protocol are:
  * separate address/control and data phases
@@ -99,7 +99,7 @@ The AXI protocol is burst-based. Every transaction has address and control infor
 * The stream protocol defines the association between Transfers and Packets.  
 
 
-## Timing Diagram  
+## **Timing Diagram**  
 
 **1.Write Transaction : single data item**  
 
