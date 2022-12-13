@@ -162,7 +162,8 @@ It describes the  process of a read transaction for a single data item, and the 
 
 This write transaction involves the following channels:
 1. Read Address (AR)
-2. Read (R)
+2. Read (R)  
+
 First, there is a handshake on the Read Address (AR) channel.  
 
 The handshake has the following sequence of events:
