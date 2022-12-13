@@ -1,6 +1,6 @@
-# **AMBA AXI PROTOCOL**
+# AMBA AXI PROTOCOL
 
-## **AXI Protocol Overview:**
+## AXI Protocol Overview:
 
 AMBA (Advanced Microcontroller Bus Architecture) is open standard for communication and management of the functional blocks in SoC, provide different on chip communication protocols like CHI (Coherence Hub Interface), AXI (Advanced eXtensible Interface), ACE (Advanced Coherency Extension), AHB ( Advanced High Performance Bus), APB (Advanced Peripheral Bus) developed by ARM (Advanced RISC Machine ) . Flexibility of AMBA protocols is IP reuse for different SoC designs with different area, power and performance requirements.
 
