@@ -43,11 +43,11 @@ The key features of the AXI protocol are:
  * support for out-of-order transaction completion
  * permits easy addition of register stages to provide timing closure.  
 
-## AXI Architecture   
+## **AXI Architecture**   
 
 The AXI protocol is burst-based. Every transaction has address and control information on the address channel that describes the nature of data to be transferred.The data is transferred between master and slave using a write data channel to the slave or a read data channel to the master.In write transactions, all the data flows from master to the slave. The write response channel  allow the slave to signal to the master the completion of the write operation. 
 
-# WRITE OPERATION
+**WRITE Operation**
 
 ![Untitled Diagram (19)](https://user-images.githubusercontent.com/110412474/207251122-818af669-bc70-4f46-b432-f9facfa8c55d.jpg)
 
@@ -57,7 +57,7 @@ The AXI protocol is burst-based. Every transaction has address and control infor
 3.Finally from the Write Response channel(B), from the slave side, if data is successfully return in the slave address than we get the write response.    
 4. In the above figure we can observe that multiple write data is transferred from master to slave it depends on the burst operation.     
 
-# READ OPERATION
+**READ Operation**
 
 ![Untitled Diagram (20)](https://user-images.githubusercontent.com/110412474/207253958-c7d5863c-e41c-4813-b95f-a3e9b8828e5a.jpg)
 
@@ -66,7 +66,7 @@ The AXI protocol is burst-based. Every transaction has address and control infor
 1.Firstly, the master-AXI send the address from which AXI-slave it want to read the data and set some of the control signal, it is done using the Read Address channel(AR).  
 2. Then finally, the AXI-slave send the data of the particular address to the AXI-master through Read data channel(R).
 
-# AXI INTERCONNECTION
+## **AXI Interconnect**
  
 ![Untitled Diagram (21)](https://user-images.githubusercontent.com/110412474/207284051-89d46658-0367-4d43-8022-831bb42d862c.jpg)
 
