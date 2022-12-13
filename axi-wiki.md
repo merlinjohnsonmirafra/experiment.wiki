@@ -43,7 +43,7 @@
 Timing Diagram  
 
 
-  ## Write Transaction : single data item  
+## 1.Write Transaction : single data item  
   
 In this process of write transaction for a single data,we are using different channels to complete the process.  
 
@@ -74,7 +74,7 @@ The write response has the following sequence of events:
 The handshake completes on the rising edge of clock cycle n+4. 
  
 
-## Write transaction : multiple data items   
+## 2.Write transaction : multiple data items   
  
 AXI is a burst-based protocol, which means that it is possible to transfer multiple data in a singletransaction. We can transfer a single address on the AW channel to transfer multiple data, with associated burst width and length information.   
  
@@ -83,7 +83,7 @@ The master drives the WLAST high to indicate the final WDATA. This means that th
 Once all WDATA transfers are received, the slave gives a single BRESP value on the B channel. One single BRESP covers the entire burst. If the slave decides that any of the transfers contain an error, it must wait until the entire burst has completed before it informs the
 master that an error occurred.  
 
-## Read transaction: single data item  
+## 3.Read transaction: single data item  
 It describes the  process of a read transaction for a single data item, and the different channels used to complete the transaction.  
 
 This write transaction involves the following channels:
@@ -104,7 +104,7 @@ At the same time, the slave uses RRESP to indicate the success or failure of the
 * Because RREADY is already asserted by the master, the handshake completes on the rising edge of clock cycle n+3.  
 
 
-## Read transaction: multiple data items  
+## 4.Read transaction: multiple data items  
 
 The AXI protocol also allows a read burst of multiple data transfer in the same transaction. This is similar to the write burst that is described in Write transaction: multiple data items.  
 
