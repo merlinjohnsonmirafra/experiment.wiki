@@ -80,7 +80,7 @@ The key features of the AXI protocol are:
 
 ![Write transaction- single data item](https://user-images.githubusercontent.com/110484152/207288367-e0f3c374-70b4-4829-98e6-a831302afebc.png)  
 
-                                                   Fig 1: Write Transaction with single data item
+                                         Fig 1: Write Transaction with single data item
 
   
 In this process of write transaction for a single data,we are using different channels to complete the process.  
@@ -116,7 +116,7 @@ The handshake completes on the rising edge of clock cycle n+4.
 
 ![Write transaction- multi data item](https://user-images.githubusercontent.com/110484152/207288130-2ce82d5c-2021-43cd-8667-0604896fafc6.png)  
 
-                                                      Fig 2: Write transaction with multiple data items  
+                                             Fig 2: Write transaction with multiple data items  
 
  
 AXI is a burst-based protocol, which means that it is possible to transfer multiple data in a singletransaction. We can transfer a single address on the AW channel to transfer multiple data, with associated burst width and length information.   
@@ -130,7 +130,7 @@ master that an error occurred.
 
 ![Read transaction- single data item](https://user-images.githubusercontent.com/110484152/207287938-4c8b0b84-fd0b-4a6e-95b9-aba57731ec09.png)  
 
-                                            Fig 3: Read transaction with single data item  
+                                               Fig 3: Read transaction with single data item  
 
 It describes the  process of a read transaction for a single data item, and the different channels used to complete the transaction.  
 
@@ -155,7 +155,7 @@ At the same time, the slave uses RRESP to indicate the success or failure of the
 
 ![Read transaction- multi data item](https://user-images.githubusercontent.com/110484152/207287674-506f9f99-97c1-4bee-926e-8a1b093ae6b8.png)  
 
-                                                     Fig 4: Read transaction with multiple data items
+                                               Fig 4: Read transaction with multiple data items
  
 
 The AXI protocol also allows a read burst of multiple data transfer in the same transaction. This is similar to the write burst that is described in Write transaction: multiple data items.  
