@@ -51,7 +51,8 @@ The AXI protocol is burst-based. Every transaction has address and control infor
 
 ![Untitled Diagram (19)](https://user-images.githubusercontent.com/110412474/207251122-818af669-bc70-4f46-b432-f9facfa8c55d.jpg)
 
-                   Fig: Write operation channels.
+                                       Fig 1: Write operation channels 
+
 1. Initially the master initiate the transactions, primarily in the write Address channel(AW) we send the address from AXI-master to the AXI-slave and set some of the control signals such as AWLEN,AWSIZE,AWBURST etc.    
 2. In the next channel, write data channel(W) we send the data for that address from the AXI-master to AXI-slave.    
 3.Finally from the Write Response channel(B), from the slave side, if data is successfully return in the slave address than we get the write response.    
@@ -61,7 +62,7 @@ The AXI protocol is burst-based. Every transaction has address and control infor
 
 ![Untitled Diagram (20)](https://user-images.githubusercontent.com/110412474/207253958-c7d5863c-e41c-4813-b95f-a3e9b8828e5a.jpg)
 
-                          Fig: Read operation channels
+                                           Fig 2: Read operation channels
 
 1.Firstly, the master-AXI send the address from which AXI-slave it want to read the data and set some of the control signal, it is done using the Read Address channel(AR).  
 2. Then finally, the AXI-slave send the data of the particular address to the AXI-master through Read data channel(R).
@@ -70,7 +71,7 @@ The AXI protocol is burst-based. Every transaction has address and control infor
  
 ![Untitled Diagram (21)](https://user-images.githubusercontent.com/110412474/207284051-89d46658-0367-4d43-8022-831bb42d862c.jpg)
 
-                          Fig: AXI multiple master and multiple slave Interconnection
+                                          Fig 3: AXI multiple master and multiple slave Interconnection
 
 1. AXI Interconnect is responsible for connecting the AXI-master and AXI-Slave.  
 2. The AXI Interconnect act as the Slave device for AXI master and master device for the AXI slave.  
@@ -105,7 +106,7 @@ The AXI protocol is burst-based. Every transaction has address and control infor
 
 ![Write transaction- single data item](https://user-images.githubusercontent.com/110484152/207288367-e0f3c374-70b4-4829-98e6-a831302afebc.png)  
 
-                                         Fig 1: Write Transaction with single data item
+                                         Fig 4: Write Transaction with single data item
 
   
 In this process of write transaction for a single data,we are using different channels to complete the process.  
@@ -141,7 +142,7 @@ The handshake completes on the rising edge of clock cycle n+4.
 
 ![Write transaction- multi data item](https://user-images.githubusercontent.com/110484152/207288130-2ce82d5c-2021-43cd-8667-0604896fafc6.png)  
 
-                                             Fig 2: Write transaction with multiple data items  
+                                             Fig 5: Write transaction with multiple data items  
 
  
 AXI is a burst-based protocol, which means that it is possible to transfer multiple data in a singletransaction. We can transfer a single address on the AW channel to transfer multiple data, with associated burst width and length information.   
@@ -155,7 +156,7 @@ master that an error occurred.
 
 ![Read transaction- single data item](https://user-images.githubusercontent.com/110484152/207287938-4c8b0b84-fd0b-4a6e-95b9-aba57731ec09.png)  
 
-                                               Fig 3: Read transaction with single data item  
+                                               Fig 6: Read transaction with single data item  
 
 It describes the  process of a read transaction for a single data item, and the different channels used to complete the transaction.  
 
@@ -180,7 +181,7 @@ At the same time, the slave uses RRESP to indicate the success or failure of the
 
 ![Read transaction- multi data item](https://user-images.githubusercontent.com/110484152/207287674-506f9f99-97c1-4bee-926e-8a1b093ae6b8.png)  
 
-                                               Fig 4: Read transaction with multiple data items
+                                               Fig 7: Read transaction with multiple data items
  
 
 The AXI protocol also allows a read burst of multiple data transfer in the same transaction. This is similar to the write burst that is described in Write transaction: multiple data items.  
