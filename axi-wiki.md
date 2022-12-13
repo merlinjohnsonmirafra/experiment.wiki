@@ -43,7 +43,9 @@ The key features of the AXI protocol are:
  * support for out-of-order transaction completion
  * permits easy addition of register stages to provide timing closure.  
 
-## AXI Architecture  
+## AXI Architecture   
+
+The AXI protocol is burst-based. Every transaction has address and control information on the address channel that describes the nature of data to be transferred.The data is transferred between master and slave using a write data channel to the slave or a read data channel to the master.In write transactions, all the data flows from master to the slave. The write response channel  allow the slave to signal to the master the completion of the write operation. 
 
 # WRITE OPERATION
 
