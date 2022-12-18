@@ -1,3 +1,25 @@
+# **UVM Framework**    
+
+Advanced verification methodologies like UVM (Universal Verification Methodology) enable higher level efficiency and re-usable structure. However many product teams do not take such productivity and quality benefits because they overestimate the ramp-up time required to introduce UVM. In order to increase the time-to-productivity Mentor Graphics created a framework. The so called UVM Framework provides a set of common UVM based testbench building blocks that are ready to use without the necessity of detailed UVM knowledge.  
+
+![image](https://user-images.githubusercontent.com/110484152/208282524-1179c845-2879-43a1-a108-284c0f9f4b4e.png)  
+
+                                                  Fig 1: UVM Framework  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## YAML  
 
 **Rules for Creating YAML file**  
@@ -46,7 +68,11 @@ Indentation is used in YAML to create nesting, or parent/child relationships. Th
 
 ![image](https://user-images.githubusercontent.com/110484152/208282189-593ab365-f851-41bc-95b6-edfa474fb22e.png)  
 
-                                                    Fig 3: Indentation
+                                                    Fig 3: Indentation   
+
+
+
+
 
 
 
