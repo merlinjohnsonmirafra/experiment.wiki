@@ -50,21 +50,7 @@ The verification_ip folder contains all packages that are reused across projects
 
 The simulation bench is composed of top level elements that are not generally intended to be reusable horizontally nor vertically. It defines test level parameters, the top level modules, top level sequence and top level UVM test. 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## YAML  
+## **YAML**  
 
 **Rules for Creating YAML file**  
 
@@ -94,7 +80,7 @@ A map is a collection of key->value pairings. You may be familiar with these if 
 
 ![image](https://user-images.githubusercontent.com/110484152/208282091-5d1b5fdc-4de5-4d58-8ce7-3b0cb81786a5.png)    
 
-                                                  Fig 1: Maps  
+                                                  Fig 2: Maps  
 
 This is a simple map that represents a person’s name and age. There are two keys (name and age), and each maps to a particular value.  
 
@@ -104,7 +90,7 @@ A list is a sequence of ordered values. Arrays in many programming languages are
 
 ![image](https://user-images.githubusercontent.com/110484152/208282143-bb21d7b5-f692-4702-9289-91bbaaed25d5.png)  
 
-                                                   Fig 2: Lists  
+                                                   Fig 3: Lists  
 
 * Indentation  
 
@@ -112,7 +98,29 @@ Indentation is used in YAML to create nesting, or parent/child relationships. Th
 
 ![image](https://user-images.githubusercontent.com/110484152/208282189-593ab365-f851-41bc-95b6-edfa474fb22e.png)  
 
-                                                    Fig 3: Indentation   
+                                                    Fig 4: Indentation     
+
+## JTAG INTERFACE  
+  
+JTAG (named after the Joint Test Action Group which codified it) is an industry standard for verifying designs and testing printed circuit boards after manufacture.  
+  
+It specifies the use of a dedicated debug port implementing a serial communications interface for low-overhead access without requiring direct external access to the system address and data buses.  
+The interface connects to an on-chip Test Access Port (TAP) that implements a stateful protocol to access a set of test registers that present chip logic levels and device capabilities of various parts.  
+
+<img width="524" alt="image" src="https://user-images.githubusercontent.com/113428061/208282586-5ca0728a-6023-46ea-94b5-47257f1919c5.png">  
+
+The connector pins are:
+
+1. **TDI** (Test Data In):This signal represents the data shifted into the device’s test or programming logic. It is sampled at the rising edge of TCK when the internal state machine is in the correct state.As with any clocked signal, data presented to TDI must be valid for some chip-specific Setup time before and Hold time after the relevant (here, rising) clock edge.    
+
+2. **TDO** (Test Data Out):This signal represents the data shifted out of the device’s test or programming logic and is valid on the falling edge of TCK when the internal state machine is in the correct state. TDO data is valid for some chip-specific time after the falling edge of TCK.   
+
+3. **TCK** (Test Clock): This signal synchronizes the internal state machine operations.  
+
+4. **TMS**(Test Mode Select): This signal is sampled at the rising edge of TCK to determine the next state.  
+
+5. **TRST** (Test Reset) (optional): The TRST pin is an optional active-low reset to the test logic, usually asynchronous, but sometimes synchronous, depending on the chip. If the pin is not available, the test logic can be reset by switching to the reset state synchronously, using TCK and TMS. Note that resetting test logic doesn't necessarily imply resetting anything else. There are generally some processor-specific JTAG operations which can reset all or part of the chip being debugged.
+
 
 
 
