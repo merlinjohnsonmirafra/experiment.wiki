@@ -4,7 +4,9 @@ Advanced verification methodologies like UVM (Universal Verification Methodology
 
 ![image](https://user-images.githubusercontent.com/110484152/208282524-1179c845-2879-43a1-a108-284c0f9f4b4e.png)  
 
-                                                  Fig 1: UVM Framework  
+                                                  Fig 1: UVM Framework    
+
+
 
 
 
