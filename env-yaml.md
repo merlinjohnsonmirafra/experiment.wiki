@@ -9,7 +9,7 @@
 level testbench.    
 * The environment config file (JTAG_environment.yaml) is covered the more details.    
 
-Code Snippet:  
+image Snippet:  
   
 <img width="346" alt="1" src="https://user-images.githubusercontent.com/110484152/208729287-22db5ce7-c1cf-42a4-aa38-a775d3138d7b.png">
                                                         
@@ -22,7 +22,7 @@ Tells UVMF code generator to include 1 x Jtag_agent_a and 1 x Jtag_agent_b.
 
 **Analysis_components:**
 
-Code Snippet:  
+image Snippet:  
    
 <img width="197" alt="2" src="https://user-images.githubusercontent.com/110484152/208729368-94030b5e-f9d4-4bfb-90f4-cc3bc32d2f84.png">
 
@@ -32,7 +32,7 @@ Code Snippet:
 * These allow the user to specify analysis exports & ports to add to the environment class, typically implemented when the block level environment is to be utilized within a larger system level UVM testbench.
 * We don’t need to specify anything here for the jtag testbench.      
 
-Code Snippet:  
+image Snippet:  
   
 <img width="304" alt="3" src="https://user-images.githubusercontent.com/110484152/208729443-427c658d-b506-468f-a90d-256541c4f58e.png">
 
@@ -56,7 +56,7 @@ The subenvs entry allows the user to import other pre-generated UVMF environment
 Typically this is used when importing QVIP UVMF environments or creating a system level UVMF testbench that is reusing block level UVMF environments
 We don’t need to specify anything here for the jtag testbench.  
  
-code snippet:  
+image snippet:  
  
 <img width="319" alt="4" src="https://user-images.githubusercontent.com/110484152/208729518-fd895c59-c2b4-4f2d-a3a8-3a7a30ebd7ab.png">
  
@@ -68,7 +68,7 @@ The tlm_connections entry allows the user to specify a point to point connection
 The driver entry is the start point.  
 The receiver entry is the end point.  
  
-code snippet:  
+image snippet:  
 
 <img width="387" alt="5" src="https://user-images.githubusercontent.com/110484152/208729609-6e582630-4c5d-483a-a7f9-27e16898162a.png">
            
