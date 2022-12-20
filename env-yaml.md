@@ -107,8 +107,9 @@ image snippet:
 **TLM_connections**  
 
 The tlm_connections entry allows the user to specify a point to point connection between 2 ports/exports  
-The driver entry is the start point.  
-The receiver entry is the end point.    
+* The driver entry is the start point.  
+* The receiver entry is the end point.   
+* Validate is  checking, it is optional.     
 
 Syntax:  
 
