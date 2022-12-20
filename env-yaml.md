@@ -44,7 +44,7 @@ Code Snippet:
  analysis components.  
 * We don’t need to specify anything here for the jtag testbench.  
 
-**scoreboard**  
+**Scoreboard**  
 
 The scoreboards entry allow the user to specify any scoreboard components to be added the environment class.
 Here we specify the following for jtag testbench
@@ -74,25 +74,26 @@ code snippet:
            
        Fig_5  
 
-![image](https://user-images.githubusercontent.com/110484152/208732380-3435a148-ae99-48ed-a40e-ce271fe663cb.png)
+ 
+![image](https://user-images.githubusercontent.com/110484152/208734552-a1d0b1a4-3c41-418a-bfe0-b7fdbfdd32dd.png)  
 
-* ALU_in_agent : instance name of agent
+* jtag_agent_b : instance name of agent
 * monitored_ap : fixed name for analysis port on all UVMF agents
-* ALU_pred : instance name of ALU predictor
-* ALU_in_agent_ae : fixed name for predictor analysis export  
+* jtag_pred : instance name of jtag predictor
+* jtag_agent_b_ae : fixed name for predictor analysis export  
 
-![image](https://user-images.githubusercontent.com/110484152/208732573-23a17091-4b27-431a-9d29-4caff1c20e1b.png)  
+![image](https://user-images.githubusercontent.com/110484152/208734684-520f2a75-a689-4bfc-9776-569b97b137a7.png)
 
-* ALU_pred : instance name of predictor
-* ALU_sb_ap : fixed name for analysis port on scoreboard [‘_ap’ added to inst name]
-* ALU_sb : instance name of scoreboard
+* jtag_pred : instance name of predictor
+* jtag_sb_ap : fixed name for analysis port on scoreboard [‘_ap’ added to inst name]
+* jtag_sb : instance name of scoreboard
 * expected_analysis_export : fixed name for scoreboard ‘expected’ analysis export   
 
-![image](https://user-images.githubusercontent.com/110484152/208732825-f82325f4-0087-441b-b042-1ba0c1da81c1.png)  
+![image](https://user-images.githubusercontent.com/110484152/208734853-42b5d896-824d-4caf-9d06-f0d60ebcbe49.png)  
 
-* ALU_out_agent : instance name of agent
+* jtag_agent_a : instance name of agent
 * monitored_ap : fixed name for analysis port on all UVMF agents
-* ALU_sb : instance name of ALU scoreboard
+* jtag_sb : instance name of jtag scoreboard
 * actual_analysis_export : fixed name for scoreboard ‘actual’ analysis export
 
 
