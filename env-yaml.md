@@ -9,6 +9,20 @@
 level testbench.    
 * The environment config file (JTAG_environment.yaml) is covered the more details.    
 
+Syntax:    
+
+         uvmf:
+         environments:
+         env_name:
+         agents:
+         - initiator_responder: INITIATOR
+         name: env_name_agent_a
+         type: env_name_a
+         - initiator_responder: INITIATOR
+         name: env_name_agent_b
+         type: env_name_b
+  
+
 image Snippet:  
   
 <img width="346" alt="1" src="https://user-images.githubusercontent.com/110484152/208729287-22db5ce7-c1cf-42a4-aa38-a775d3138d7b.png">
@@ -20,17 +34,37 @@ Tells UVMF code generator to include 1 x Jtag_agent_a and 1 x Jtag_agent_b.
 * name defines the instance name    
 * type is the name of the agent given by the user in the interface YAML configuration file  
 
-**Analysis_components:**
+**Analysis_components:**  
+
+Syntax:  
+
+        analysis_components:
+        - name: env_name_pred
+        parameters: []
+        type: env_name_predictor
+        analysis_exports: []
+        analysis_ports: []
 
 image Snippet:  
    
 <img width="197" alt="2" src="https://user-images.githubusercontent.com/110484152/208729368-94030b5e-f9d4-4bfb-90f4-cc3bc32d2f84.png">
 
-       Fig_2
+       Fig_2  
+
 * Analysis_ports defines UVMF code generator to include a component of type jtag_predictor with instance name  jtag_pred.  
 * This jtag_predictor component has not been defined yet and will be described in a separate YAML configuration file.  
 * These allow the user to specify analysis exports & ports to add to the environment class, typically implemented when the block level environment is to be utilized within a larger system level UVM testbench.
-* We don’t need to specify anything here for the jtag testbench.      
+* We don’t need to specify anything here for the jtag testbench.    
+
+Syntax:  
+
+      config_constraints: []
+      config_vars: []
+      existing_library_component: 'True'
+      hvl_pkg_parameters: []
+      non_uvmf_components: []
+      parameters: []
+      qvip_memory_agents: []    
 
 image Snippet:  
   
@@ -54,7 +88,15 @@ Here we specify the following for jtag testbench
 
 The subenvs entry allows the user to import other pre-generated UVMF environments, thus creating a hierarchical environment.  
 Typically this is used when importing QVIP UVMF environments or creating a system level UVMF testbench that is reusing block level UVMF environments
-We don’t need to specify anything here for the jtag testbench.  
+We don’t need to specify anything here for the jtag testbench.    
+
+Syntax:  
+
+       scoreboards:
+       - name: env_name_sb
+       sb_type: uvmf_in_order_scoreboard
+       trans_type: env_name_transaction
+       subenvs: []
  
 image snippet:  
  
@@ -66,7 +108,20 @@ image snippet:
 
 The tlm_connections entry allows the user to specify a point to point connection between 2 ports/exports  
 The driver entry is the start point.  
-The receiver entry is the end point.  
+The receiver entry is the end point.    
+
+Syntax:  
+
+        tlm_connections:
+        - driver: env_name_agent_b.monitored_ap
+        receiver: env_name_pred.env_name_agent_b_ae
+        validate: 'True'
+        - driver: env_name_pred.env_name_sb_ap
+        receiver: env_name_sb.expected_analysis_export
+        validate: 'True'
+        - driver: env_name_agent_a.monitored_ap
+        receiver: env_name_sb.actual_analysis_export
+        validate: 'True'
  
 image snippet:  
 
