@@ -30,9 +30,11 @@ SPI is good for high data rate full-duplex (simultaneous sending and receiving o
 
 Enter I2C - The Best of Both Worlds!  
 
+![image](https://user-images.githubusercontent.com/110484152/215243303-30006d03-5a1f-4d28-8de5-b0123dfe4f7c.png)  
+ 
+                                                  Block diagram of an I2C system  
 
-Block diagram of an I2C system
-I2C requires a mere two wires, like asynchronous serial, but those two wires can support up to 1008 peripheral devices. Also, unlike SPI, I2C can support a multi-controller system, allowing more than one controller [[1]](https://learn.sparkfun.com/tutorials/i2c#controller-peripheral) to communicate with all peripheral [[1]](https://learn.sparkfun.com/tutorials/i2c#controller-peripheral) devices on the bus (although the controller devices can't talk to each other over the bus and must take turns using the bus lines).
+I2C requires a mere two wires, like asynchronous serial, but those two wires can support up to 1008 peripheral devices. Also, unlike SPI, I2C can support a multi-controller system, allowing more than one controller [[1]](https://learn.sparkfun.com/tutorials/i2c#controller-peripheral) to communicate with all peripheral devices on the bus (although the controller devices can't talk to each other over the bus and must take turns using the bus lines).
 
 Data rates fall between asynchronous serial and SPI; most I2C devices can communicate at 100kHz or 400kHz. There is some overhead with I2C; for every 8 bits of data to be sent, one extra bit of meta data (the "ACK/NACK" bit, which we'll discuss later) must be transmitted.
 
